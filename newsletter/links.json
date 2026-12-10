@@ -3,10 +3,18 @@
     "westside_food_bank": {
       "category": "food",
       "url": "https://www.wsfb.org"
+    },
+    "westside_food_bank_home": {
+      "category": "food",
+      "url": "https://www.wsfb.org"
     }
   },
   "2026-12-07": {
     "westside_food_bank_directory": {
+      "category": "food",
+      "url": "https://www.wsfb.org/need-food-help/"
+    },
+    "westside_food_bank_find_food": {
       "category": "food",
       "url": "https://www.wsfb.org/need-food-help/"
     },
@@ -15,6 +23,10 @@
       "url": "https://www.wsfb.org/our-services/need-food-help/"
     },
     "vfc_free_food_market_colen": {
+      "category": "food",
+      "url": "https://venicefamilyclinic.org/community-event/free-food-market-distribucion-de-alimentos-5-2/2026-12-10/"
+    },
+    "free_food_market_venice_clinic": {
       "category": "food",
       "url": "https://venicefamilyclinic.org/community-event/free-food-market-distribucion-de-alimentos-5-2/2026-12-10/"
     },
@@ -27,6 +39,10 @@
       "url": "https://www.santamonica.com/event/menorah-lighting-at-third-street-promenade/2026-12-10/"
     },
     "mccabes_love_supreme_electric": {
+      "category": "music_culture",
+      "url": "https://www.mccabes.com/product/a-love-supreme-electric/"
+    },
+    "love_supreme_concert_mccabes": {
       "category": "music_culture",
       "url": "https://www.mccabes.com/product/a-love-supreme-electric/"
     },
@@ -46,6 +62,10 @@
       "category": "kids_family",
       "url": "https://www.smdp.com/annenberg-community-beach-house-hosts-free-holiday-afternoon-of-music-card-making-dec-13/"
     },
+    "holiday_music_beach_house": {
+      "category": "kids_family",
+      "url": "https://www.smdp.com/annenberg-community-beach-house-hosts-free-holiday-afternoon-of-music-card-making-dec-13/"
+    },
     "vfc_vaccine_clinic": {
       "category": "health_wellness",
       "url": "https://venicefamilyclinic.org/community-event/vaccine-clinic-clinica-de-vacunas/2026-12-10/"
@@ -59,6 +79,10 @@
       "url": "https://namiwla.org/calendar/saturday-family-group-via-zoom-116/"
     },
     "coser_y_cantar": {
+      "category": "adults_meetups",
+      "url": "https://smpl.bibliocommons.com/v2/events/6ab2b0820fe10113c0030e2b"
+    },
+    "coser_y_cantar_library": {
       "category": "adults_meetups",
       "url": "https://smpl.bibliocommons.com/v2/events/6ab2b0820fe10113c0030e2b"
     },
@@ -83,6 +107,10 @@
       "url": "https://bergamotstation.com/exhibitions/2026/11/25/song-book-a-solo-exhibition-of-new-paintings-by-peter-stephens"
     },
     "herstory_exhibit": {
+      "category": "art",
+      "url": "https://santamonicahistory.org/exhibitions/exhibitions-current/herstory/"
+    },
+    "herstory_exhibit_history_museum": {
       "category": "art",
       "url": "https://santamonicahistory.org/exhibitions/exhibitions-current/herstory/"
     }
