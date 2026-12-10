@@ -104,7 +104,7 @@
     return;
   }
 
-  window.fetch('links.json')
+  window.fetch('links.json', { cache: 'no-cache' })
     .then(function (response) {
       if (!response.ok) throw new Error('links file unavailable');
       return response.json();
