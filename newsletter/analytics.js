@@ -1,0 +1,17 @@
+// Google Analytics 4 bootstrap for the newsletter, property "CCSM Newsletter"
+// (G-DM0YGN2N7Q).
+//
+// The newsletter has its own property so its numbers never mix with the
+// resource guide's (analytics.js at the site root, G-FT2K5G6SYR). Do not load
+// both files on one page: events would then be sent to both properties.
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+gtag('js', new Date());
+
+// newsletter.js sends newsletter_click; this file only configures where it goes.
+gtag('config', 'G-DM0YGN2N7Q', {
+  page_title: 'CCSM Newsletter',
+  // Visits are counted, never joined to Google accounts or used for ads.
+  allow_google_signals: false,
+  allow_ad_personalization_signals: false
+});

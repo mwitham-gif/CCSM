@@ -50,6 +50,8 @@ so a click can never overwrite the homepage's offline copy and
 - `newsletter/index.html` — the redirect page residents land on.
 - `newsletter/common.js` — the one shared source for the category list,
   slug rules and tracking-URL format. Both pages below use it.
+- `newsletter/analytics.js` — sends this page's data to the newsletter's
+  own GA4 property.
 - `newsletter/newsletter.js` — the redirect logic (validate, look up,
   record the event, redirect).
 - `newsletter/links.json` — the destination map: campaign → item →
@@ -97,10 +99,10 @@ reports:
 - `campaign`
 - `category`
 - `item`
-- `link_url` (already registered for `resource_click`)
+- `link_url`
 
-The event is separate from `resource_click` on purpose: website clicks
-and newsletter clicks never mix in a report.
+The newsletter has its own GA4 property, so website traffic and newsletter
+clicks never mix in a report. The resource guide stays on G-FT2K5G6SYR.
 
 ### Verifying the first click
 
@@ -109,7 +111,8 @@ food, westside_food_bank → Westside Food Bank, https://www.wsfb.org):
 
 https://mwitham-gif.github.io/CCSM/newsletter/?c=2026-12-14&cat=food&item=westside_food_bank
 
-Then check GA4, property G-FT2K5G6SYR:
+Then check GA4, property **CCSM Newsletter** (G-DM0YGN2N7Q), not the
+resource guide's property:
 
 1. **Realtime** (Reports → Realtime): within a minute of the click, the
    "Event count by Event name" card should show `newsletter_click` with
