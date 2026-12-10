@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="description" content="Internal tool for CCSM Resident Services: build tracked newsletter links. Not linked from the public guide.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#005eb8">
+<title>Newsletter link generator · Santa Monica Resource Guide</title>
+<script src="common.js?v=1" defer></script>
+<script src="generator.js?v=1" defer></script>
+<link rel="stylesheet" href="../styles.css?v=38">
+</head>
+<body>
+<a class="skip-link" href="#nl-main">Skip to content</a>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="header-brand">
+        <a class="logo-btn" href="../" aria-label="Santa Monica Resource Guide home">
+          <img src="../ccsm_logo_web.png" alt="" class="header-logo">
+        </a>
+        <h1 id="site-title">
+          Santa Monica Resource Guide
+          <span class="sub">Newsletter link generator · Resident Services staff only</span>
+        </h1>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="nl-main">
+  <div class="nl-wrap">
+    <div class="finder-card">
+      <p class="nl-hint">Build a tracked link for one newsletter item, then paste it into the Gmail newsletter. The tracking link carries only the campaign, category and item — the destination stays in <span class="nl-mono">links.json</span>, which is the only place a destination can be set.</p>
+
+      <div class="nl-field">
+        <label for="gen-campaign">Campaign</label>
+        <input class="nl-input" id="gen-campaign" type="text" autocomplete="off" spellcheck="false">
+        <p class="nl-hint">Usually the newsletter date, for example 2026-12-14. Lowercase letters, digits, hyphens and underscores only.</p>
+      </div>
+
+      <div class="nl-field">
+        <label for="gen-category">Category</label>
+        <select class="nl-input" id="gen-category"></select>
+      </div>
+
+      <div class="nl-field">
+        <label for="gen-item">Item</label>
+        <input class="nl-input" id="gen-item" type="text" autocomplete="off" spellcheck="false" placeholder="westside_food_bank">
+        <p class="nl-hint">A short slug for this link, for example westside_food_bank. Spaces become underscores automatically.</p>
+      </div>
+
+      <div class="nl-field">
+        <label for="gen-url">Destination URL</label>
+        <input class="nl-input" id="gen-url" type="url" autocomplete="off" spellcheck="false" placeholder="https://www.wsfb.org">
+        <p class="nl-hint">The real resource or event page. Must start with https:// — nothing else is accepted.</p>
+      </div>
+
+      <ul id="gen-errors" class="nl-errors" hidden></ul>
+
+      <div class="nl-field">
+        <button class="nl-btn" id="gen-generate" type="button">Generate link</button>
+      </div>
+
+      <div id="gen-output" hidden>
+        <div class="nl-field">
+          <label for="gen-tracking-url">Tracking URL — paste this into the newsletter</label>
+          <input class="nl-input nl-mono" id="gen-tracking-url" type="text" readonly>
+          <p class="nl-hint"><button class="nl-btn-secondary" id="gen-copy-url" type="button">Copy tracking URL</button> <span id="gen-copy-url-note" class="nl-copy-note" role="status"></span></p>
+        </div>
+
+        <div class="nl-field">
+          <label for="gen-json">links.json entry — add this under the campaign in links.json</label>
+          <textarea class="nl-input nl-textarea" id="gen-json" rows="3" readonly></textarea>
+          <p class="nl-hint"><button class="nl-btn-secondary" id="gen-copy-json" type="button">Copy links.json entry</button> <span id="gen-copy-json-note" class="nl-copy-note" role="status"></span></p>
+        </div>
+
+        <div class="nl-field">
+          <button class="nl-btn-secondary" id="gen-add" type="button">Add to this week’s list</button>
+        </div>
+      </div>
+
+      <div id="gen-list-wrap" hidden>
+        <h2 class="nl-section-title">This week’s links</h2>
+        <ul id="gen-list" class="nl-list"></ul>
+        <div class="nl-field">
+          <label for="gen-block">links.json block — paste the whole block into links.json</label>
+          <textarea class="nl-input nl-textarea" id="gen-block" rows="6" readonly></textarea>
+          <p class="nl-hint"><button class="nl-btn-secondary" id="gen-copy-block" type="button">Copy links.json block</button> <span id="gen-copy-block-note" class="nl-copy-note" role="status"></span></p>
+        </div>
+        <p class="nl-hint">If the campaign already has entries in links.json, paste only the lines inside the braces. After editing links.json, commit and push — the links start working once GitHub Pages publishes, usually within a couple of minutes. Test one link before sending the newsletter.</p>
+      </div>
+
+      <noscript>
+        <p class="nl-errors">This generator needs JavaScript. The tracking URLs follow this pattern: https://mwitham-gif.github.io/CCSM/newsletter/?c=CAMPAIGN&amp;cat=CATEGORY&amp;item=ITEM — with the matching entry added to links.json.</p>
+      </noscript>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div id="footer-title">Community Corporation of Santa Monica · Resident Services</div>
+  <div id="footer-contact" class="footer-line">Need help using this directory? Email <a href="mailto:help@communitycorp.org">help@communitycorp.org</a></div>
+</footer>
+</body>
+</html>
