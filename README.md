@@ -126,9 +126,8 @@ either way.
   `result_count`), plus `search_no_results` when a search matched nothing,
   which shows needs the directory does not cover yet. The newsletter
   redirect page sends a fourth event, `newsletter_click` (campaign,
-  category, item, link_url — see `newsletter/README.md`), kept separate
-  from `resource_click` so website clicks and newsletter clicks never mix
-  in a report. Search terms
+  category, item, link_url — see `newsletter/README.md`) to a separate
+  property (`G-DM0YGN2N7Q`), so website and newsletter numbers never mix. Search terms
   are sent to Google as typed, so anything a visitor enters there leaves the
   site, with these exceptions: searches about abuse,
   immigration status, self-harm, or sexual and reproductive health, and

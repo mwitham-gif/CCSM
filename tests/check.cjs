@@ -40,7 +40,7 @@ function staticChecks() {
   const generatorHtml = read('newsletter/generator.html');
   const commonJs = read('newsletter/common.js');
   const newsletterJs = read('newsletter/newsletter.js');
-  const scripts = ['app.js', 'analytics.js', 'sw.js', 'newsletter/common.js', 'newsletter/newsletter.js', 'newsletter/generator.js'].map(file => [file, read(file)]);
+  const scripts = ['app.js', 'analytics.js', 'sw.js', 'newsletter/analytics.js', 'newsletter/common.js', 'newsletter/newsletter.js', 'newsletter/generator.js'].map(file => [file, read(file)]);
 
   const cspMatch = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/);
   check('index.html has a Content Security Policy', Boolean(cspMatch));
@@ -70,8 +70,11 @@ function staticChecks() {
   const externalScriptsOf = source => [...source.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/gi)].map(m => m[1]).filter(src => /^https?:/i.test(src));
   check('the redirect page loads the analytics loader and nothing else from another site',
     externalScriptsOf(newsletterHtml).every(src => src.startsWith('https://www.googletagmanager.com/gtag/js')), externalScriptsOf(newsletterHtml).join(', '));
-  check('the redirect page loads the site analytics',
-    newsletterHtml.includes('src="../analytics.js') && newsletterHtml.includes('gtag/js?id=G-FT2K5G6SYR'));
+  const newsletterAnalytics = read('newsletter/analytics.js');
+  check('the redirect page reports to the newsletter property only',
+    newsletterHtml.includes('src="analytics.js') && newsletterHtml.includes('gtag/js?id=G-DM0YGN2N7Q') &&
+    /gtag\('config', 'G-DM0YGN2N7Q'/.test(newsletterAnalytics) &&
+    !newsletterHtml.includes('../analytics.js') && !/G-FT2K5G6SYR'|id=G-FT2K5G6SYR/.test(newsletterHtml + newsletterAnalytics));
   check('the generator loads no scripts from another site', externalScriptsOf(generatorHtml).length === 0, externalScriptsOf(generatorHtml).join(', '));
   check('the generator loads no analytics, so staff use never reaches the resident reports',
     !/gtag|analytics\.js/.test(generatorHtml));
