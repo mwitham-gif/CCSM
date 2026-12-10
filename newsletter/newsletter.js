@@ -32,6 +32,7 @@
   var redirected = false;
 
   function showError(message) {
+    document.body.classList.remove('nl-quiet');
     if (statusEl) statusEl.hidden = true;
     if (continueWrapEl) continueWrapEl.hidden = true;
     if (errorTextEl) errorTextEl.textContent = message;

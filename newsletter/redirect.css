@@ -1,0 +1,15 @@
+/* The redirect page is normally on screen for a split second, so it stays
+   blank instead of flashing the Resource Guide header. The page appears on
+   its own after 1.5 seconds if the redirect has not happened (slow
+   connection, blocked script, JavaScript off), and newsletter.js shows it at
+   once for a link it cannot follow. */
+.nl-quiet header,
+.nl-quiet main,
+.nl-quiet footer {
+  visibility: hidden;
+  animation: nl-reveal 0s linear 1.5s forwards;
+}
+
+@keyframes nl-reveal {
+  to { visibility: visible; }
+}

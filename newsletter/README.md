@@ -52,6 +52,8 @@ so a click can never overwrite the homepage's offline copy and
   slug rules and tracking-URL format. Both pages below use it.
 - `newsletter/analytics.js` — sends this page's data to the newsletter's
   own GA4 property.
+- `newsletter/redirect.css` — keeps the redirect page blank for the split
+  second it is on screen; it appears only on an error or a stall.
 - `newsletter/newsletter.js` — the redirect logic (validate, look up,
   record the event, redirect).
 - `newsletter/links.json` — the destination map: campaign → item →
