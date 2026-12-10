@@ -87,6 +87,14 @@ self.addEventListener('fetch', event => {
   if (!sameSite && !isSheetRequest(url)) return;
   if (url.pathname.endsWith('/sw.js')) return;
 
+  // Newsletter links live under newsletter/ and are deliberately left alone:
+  // a click redirect must always come fresh from the network, and the
+  // redirect page must never be saved under the './' key that the homepage's
+  // offline copy uses — otherwise one newsletter click would replace the
+  // saved homepage with the redirect page. links.json is likewise never
+  // cached, so a retired link stops working as soon as links.json changes.
+  if (url.pathname.slice(SCOPE_PATH.length).startsWith('newsletter/')) return;
+
   const key = getCacheKey(request, url);
   event.respondWith(networkFirst(request, key, isSheetRequest(url) ? SHEET_TIMEOUT_MS : 0));
 });
