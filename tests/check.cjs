@@ -529,8 +529,10 @@ async function browserChecks() {
     // recorded can still be read.
     let destinations = 0;
     await staff.context.route(/wsfb\.org/, route => { destinations += 1; return route.fulfill({ status: 204 }); });
-    await staff.page.goto(base + 'newsletter/' + goodQuery + '&test=1');
-    await staff.page.waitForTimeout(1000);
+    // The redirect can start before the page has loaded, and a 204 answer can
+    // then leave the load event unfired, so wait only for the response.
+    await staff.page.goto(base + 'newsletter/' + goodQuery + '&test=1', { waitUntil: 'commit' });
+    await staff.page.waitForTimeout(1500);
     const recorded = await staff.page.evaluate(() => ({
       disabled: window['ga-disable-G-DM0YGN2N7Q'] === true,
       clicks: (window.__nlEvents || []).filter(entry => entry.name === 'newsletter_click').length
