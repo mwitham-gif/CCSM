@@ -61,7 +61,7 @@
         : 'Taking you to the resource…';
     }
 
-    if (typeof window.gtag !== 'function') {
+    if (window.NEWSLETTER_TEST || typeof window.gtag !== 'function') {
       redirectTo(destination);
       return;
     }
