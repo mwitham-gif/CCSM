@@ -106,8 +106,14 @@ clicks never mix in a report. The resource guide stays on G-FT2K5G6SYR.
 
 ### Verifying the first click
 
-Send yourself one test click first, using this link (campaign 2026-12-14,
-food, westside_food_bank → Westside Food Bank, https://www.wsfb.org):
+**For routine checks, add `&test=1` to the end of a tracking link.** It
+redirects as usual and sends nothing to Google, so your own clicks stay out
+of the numbers. It shows that the link works, not that Analytics records it.
+Never put `test=1` on a link that goes to residents.
+
+To check that Analytics records clicks, use a link without `test=1`, which
+counts as one real click (campaign 2026-12-14, food, westside_food_bank →
+Westside Food Bank, https://www.wsfb.org):
 
 https://mwitham-gif.github.io/CCSM/newsletter/?c=2026-12-14&cat=food&item=westside_food_bank
 

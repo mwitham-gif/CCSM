@@ -523,6 +523,22 @@ async function browserChecks() {
 
     // Analytics blocked or slow: the event is still queued and the 500 ms
     // timer still sends the visitor on.
+    // A staff test link (&test=1) redirects without recording anything.
+    const staff = await newNewsletterPage('callback');
+    // Answering 204 keeps the browser on the redirect page, so what it
+    // recorded can still be read.
+    let destinations = 0;
+    await staff.context.route(/wsfb\.org/, route => { destinations += 1; return route.fulfill({ status: 204 }); });
+    await staff.page.goto(base + 'newsletter/' + goodQuery + '&test=1');
+    await staff.page.waitForTimeout(1000);
+    const recorded = await staff.page.evaluate(() => ({
+      disabled: window['ga-disable-G-DM0YGN2N7Q'] === true,
+      clicks: (window.__nlEvents || []).filter(entry => entry.name === 'newsletter_click').length
+    }));
+    check('a test link still redirects', destinations === 1, `requests: ${destinations}`);
+    check('a test link records nothing', recorded.disabled && recorded.clicks === 0, JSON.stringify(recorded));
+    await staff.context.close();
+
     const blocked = await newNewsletterPage('empty');
     const blockedClick = nlClickQueued(blocked.page);
     await blocked.page.goto(base + 'newsletter/' + goodQuery);
