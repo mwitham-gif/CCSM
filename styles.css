@@ -2268,3 +2268,158 @@
 @media (max-width: 640px) {
   .finder-head { display: none; }
 }
+
+/* ── NEWSLETTER CLICK TRACKING ── */
+/* Redirect page (newsletter/) and link generator (newsletter/generator.html).
+   Narrow centered cards that reuse the site header, footer and finder-card. */
+.nl-wrap {
+  max-width: 640px;
+  margin: 30px auto 0;
+  padding: 0 24px;
+}
+
+.nl-status {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--text-body);
+}
+
+.nl-error {
+  color: #b00020;
+  line-height: 1.5;
+}
+
+.nl-error p {
+  margin-top: 8px;
+}
+
+.nl-error a {
+  color: #b00020;
+}
+
+.nl-field {
+  margin-top: 18px;
+}
+
+.nl-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-body);
+  margin-bottom: 6px;
+}
+
+.nl-input {
+  width: 100%;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text-body);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 12px;
+}
+
+.nl-input[readonly] {
+  background: #f4f7fa;
+}
+
+.nl-textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.nl-hint {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+  line-height: 1.45;
+}
+
+.nl-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.nl-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--ocean);
+  color: #ffffff;
+  box-shadow: 0 3px 0 var(--ocean-deep), 0 8px 16px rgba(0,94,184,0.16);
+  min-height: 48px;
+}
+
+.nl-btn:hover {
+  opacity: 0.92;
+}
+
+.nl-btn-secondary {
+  border: none;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #ffffff;
+  color: var(--ocean);
+  box-shadow: inset 0 0 0 1px #9fc1e1;
+}
+
+.nl-btn-secondary:hover {
+  background: #eef5fc;
+}
+
+.nl-errors {
+  color: #b00020;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 16px;
+  padding-left: 20px;
+}
+
+.nl-errors li + li {
+  margin-top: 4px;
+}
+
+.nl-section-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 28px;
+}
+
+.nl-list {
+  list-style: none;
+  margin-top: 8px;
+}
+
+.nl-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border-soft);
+  font-size: 14px;
+  color: var(--text-body);
+  word-break: break-all;
+}
+
+.nl-copy-note {
+  font-size: 13px;
+  color: var(--muted);
+  margin-left: 8px;
+}
