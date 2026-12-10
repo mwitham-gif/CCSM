@@ -36,12 +36,53 @@ function read(file) {
 function staticChecks() {
   console.log('Static checks');
   const html = read('index.html');
-  const scripts = ['app.js', 'analytics.js', 'sw.js'].map(file => [file, read(file)]);
+  const newsletterHtml = read('newsletter/index.html');
+  const generatorHtml = read('newsletter/generator.html');
+  const commonJs = read('newsletter/common.js');
+  const newsletterJs = read('newsletter/newsletter.js');
+  const scripts = ['app.js', 'analytics.js', 'sw.js', 'newsletter/common.js', 'newsletter/newsletter.js', 'newsletter/generator.js'].map(file => [file, read(file)]);
 
   const cspMatch = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/);
   check('index.html has a Content Security Policy', Boolean(cspMatch));
   const csp = cspMatch ? cspMatch[1] : '';
   const directives = Object.fromEntries(csp.split(';').map(part => part.trim().split(/\s+/)).filter(p => p[0]).map(([name, ...values]) => [name, values]));
+
+  // The newsletter pages must carry exactly the same policy as the guide:
+  // same script and style sources, same connect hosts, no inline anything.
+  const cspOf = source => {
+    const match = source.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/);
+    return match ? match[1] : '';
+  };
+  check('the redirect page uses the same Content Security Policy as the guide', cspOf(newsletterHtml) === csp && csp !== '', cspOf(newsletterHtml));
+  check('the generator page uses the same Content Security Policy as the guide', cspOf(generatorHtml) === csp && csp !== '', cspOf(generatorHtml));
+
+  // The same no-inline-rules that index.html follows, applied to both
+  // newsletter pages (they are new files, so the rules have to be stated
+  // for them too, not just inherited).
+  [['newsletter/index.html', newsletterHtml], ['newsletter/generator.html', generatorHtml]].forEach(([file, source]) => {
+    const inlineScripts = [...source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(([, attrs, body]) => !/\bsrc=/.test(attrs) || body.trim());
+    check(`${file} has no inline scripts`, inlineScripts.length === 0);
+    check(`${file} has no inline event handlers (onclick= and similar)`, !/\son[a-z]+\s*=/i.test(source.replace(/<!--[\s\S]*?-->/g, '')));
+    check(`${file} has no inline style attributes`, !/\sstyle\s*=/i.test(source));
+    check(`${file} has no javascript: links`, !/javascript:/i.test(source));
+  });
+
+  const externalScriptsOf = source => [...source.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/gi)].map(m => m[1]).filter(src => /^https?:/i.test(src));
+  check('the redirect page loads the analytics loader and nothing else from another site',
+    externalScriptsOf(newsletterHtml).every(src => src.startsWith('https://www.googletagmanager.com/gtag/js')), externalScriptsOf(newsletterHtml).join(', '));
+  check('the redirect page loads the site analytics',
+    newsletterHtml.includes('src="../analytics.js') && newsletterHtml.includes('gtag/js?id=G-FT2K5G6SYR'));
+  check('the generator loads no scripts from another site', externalScriptsOf(generatorHtml).length === 0, externalScriptsOf(generatorHtml).join(', '));
+  check('the generator loads no analytics, so staff use never reaches the resident reports',
+    !/gtag|analytics\.js/.test(generatorHtml));
+
+  // Every file a newsletter page refers to must exist, resolved from the
+  // newsletter/ directory (so ../styles.css means the site's styles.css).
+  [['newsletter/index.html', newsletterHtml], ['newsletter/generator.html', generatorHtml]].forEach(([file, source]) => {
+    const refs = [...source.matchAll(/(?:src|href)="([^"#:]+?)(?:\?v=\d+)?"/g)].map(m => m[1]).filter(ref => !ref.startsWith('/') && ref.includes('.'));
+    const missing = refs.filter(ref => !fs.existsSync(path.join(ROOT, 'newsletter', ref)));
+    check(`every file ${file} refers to exists`, missing.length === 0, missing.join(', '));
+  });
 
   check("CSP default-src is 'none'", String(directives['default-src']) === "'none'", `default-src: ${directives['default-src']}`);
   check("CSP object-src is 'none'", String(directives['object-src']) === "'none'");
@@ -84,6 +125,40 @@ function staticChecks() {
   check('analytics reports to the Santa Monica property only',
     html.includes('gtag/js?id=G-FT2K5G6SYR') && /gtag\('config', 'G-FT2K5G6SYR'/.test(read('analytics.js')) && !/G-S3BPY8ZED8/.test(html + read('analytics.js')));
   check('report emails go to help@communitycorp.org', /const REPORT_EMAIL = 'help@communitycorp\.org';/.test(app));
+
+  // ── Newsletter click tracking ─────────────────────────────────────────
+  // The category list lives in exactly one place (newsletter/common.js).
+  const categoriesMatch = commonJs.match(/NEWSLETTER_CATEGORIES = \[([\s\S]*?)\];/);
+  const categories = categoriesMatch ? [...categoriesMatch[1].matchAll(/'([a-z_]+)'/g)].map(m => m[1]) : [];
+  check('the newsletter category list is the seven agreed categories',
+    JSON.stringify(categories) === JSON.stringify(['food', 'music_culture', 'kids_family', 'health_wellness', 'adults_meetups', 'art', 'resident_resources']), categories.join(', '));
+  check('Farmers Markets is not a newsletter category',
+    categories.indexOf('farmers_markets') === -1 && !/farmers/i.test(read('newsletter/links.json')));
+
+  // links.json is the only source of destinations, so it is validated as
+  // data: every campaign and item is a slug, every category is on the list,
+  // every destination is a plain https address.
+  const links = JSON.parse(read('newsletter/links.json'));
+  const slug = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+  const linksProblems = [];
+  Object.entries(links).forEach(([campaign, items]) => {
+    if (!slug.test(campaign)) linksProblems.push(`campaign ${campaign}`);
+    if (!items || typeof items !== 'object') { linksProblems.push(`${campaign} has no items`); return; }
+    Object.entries(items).forEach(([item, entry]) => {
+      if (!slug.test(item)) linksProblems.push(`item ${item}`);
+      if (!entry || typeof entry !== 'object' || categories.indexOf(entry.category) === -1) linksProblems.push(`${campaign}/${item} category`);
+      if (!entry || typeof entry.url !== 'string' || !/^https:\/\//.test(entry.url) || /javascript:|data:/i.test(entry.url)) linksProblems.push(`${campaign}/${item} url`);
+    });
+  });
+  check('links.json has only valid campaigns, items, categories and https destinations', linksProblems.length === 0, linksProblems.join(', '));
+
+  // The service worker must leave newsletter/ alone, or one click would
+  // save the redirect page as the homepage's offline copy.
+  check('the service worker leaves newsletter links alone', /startsWith\('newsletter\/'\)/.test(read('sw.js')));
+  // Newsletter clicks are a separate event, so they never mix with
+  // website clicks in a report.
+  check('newsletter_click is sent by the redirect page, not by the site analytics',
+    /newsletter_click/.test(newsletterJs) && !/newsletter_click/.test(read('analytics.js')));
 }
 
 // The one tab and GA4 page title, whatever the view.
@@ -97,7 +172,9 @@ function startServer() {
     const url = new URL(req.url, 'http://localhost');
     let file = decodeURIComponent(url.pathname.replace(/^\/CCSM\/?/, ''));
     if (!file) file = 'index.html';
-    const full = path.join(ROOT, file);
+    let full = path.join(ROOT, file);
+    // A directory serves its index.html, the way GitHub Pages does.
+    if (fs.existsSync(full) && fs.statSync(full).isDirectory()) full = path.join(full, 'index.html');
     if (!full.startsWith(ROOT) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
       res.writeHead(404);
       res.end('not found');
@@ -141,6 +218,72 @@ async function browserChecks() {
     await page.waitForSelector('.card, .empty', { timeout: 15000 });
     return { context, page, problems };
   }
+
+  // A stand-in for gtag.js: drains whatever analytics.js queued, records
+  // every event on window.__nlEvents, and answers event_callback after a
+  // short delay, the way the real loader does. The 200 ms delay leaves a
+  // window for a test to read the recorded event before the redirect
+  // happens; the redirect page's own 500 ms timer is the fallback when
+  // this never answers (see the 'empty' mode).
+  const GTAG_STUB = `(function () {
+    var queue = window.dataLayer || [];
+    window.__nlEvents = [];
+    function handle(entry) {
+      var args = Array.prototype.slice.call(entry);
+      if (args[0] === 'event') {
+        window.__nlEvents.push({ name: args[1], params: args[2] || {} });
+        if (args[2] && typeof args[2].event_callback === 'function') {
+          setTimeout(args[2].event_callback, 200);
+        }
+      }
+    }
+    for (var i = 0; i < queue.length; i++) handle(queue[i]);
+    window.dataLayer = {
+      push: function (entry) { handle(entry); return 1; }
+    };
+  })();`;
+
+  // Creates the page and routes, but does not navigate: callers start any
+  // observation (waitForFunction) before goto, because the redirect can
+  // happen fast enough that a wait started after goto would poll the
+  // destination page instead of the redirect page.
+  async function newNewsletterPage(gtagMode = 'callback') {
+    const context = await browser.newContext({ serviceWorkers: 'block' });
+    await context.route(/googletagmanager\.com/, route => route.fulfill({
+      body: gtagMode === 'callback' ? GTAG_STUB : '',
+      contentType: 'text/javascript'
+    }));
+    await context.route(/google-analytics\.com/, route => route.fulfill({ body: '', contentType: 'text/javascript' }));
+    await context.route(/wsfb\.org/, route => route.fulfill({ body: '<title>Westside Food Bank</title>', contentType: 'text/html' }));
+    const page = await context.newPage();
+    const problems = [];
+    page.on('pageerror', error => problems.push(`page error: ${error.message}`));
+    page.on('console', message => {
+      if (message.type() === 'error' || /Content Security Policy/i.test(message.text())) problems.push(message.text());
+    });
+    page.on('dialog', dialog => { problems.push(`dialog opened: ${dialog.message()}`); dialog.dismiss(); });
+    return { context, page, problems };
+  }
+
+  // Resolves with the recorded newsletter_click parameters (and, for the
+  // stubbed loader, how many resource_clicks had been recorded at the
+  // same moment), or keeps waiting. The wait is started before goto (see
+  // newNewsletterPage) and the values come back with it, so nothing is
+  // read after the page has already left for the destination.
+  const nlClickParams = page => page.waitForFunction(() => {
+    const found = (window.__nlEvents || []).filter(entry => entry.name === 'newsletter_click').pop();
+    if (!found) return false;
+    return {
+      params: found.params,
+      resourceClicks: (window.__nlEvents || []).filter(entry => entry.name === 'resource_click').length
+    };
+  }, null, { timeout: 10000 }).then(handle => handle.jsonValue());
+  const nlClickQueued = page => page.waitForFunction(() => {
+    const list = (window.dataLayer || []).map(entry => Array.from(entry))
+      .filter(entry => entry[0] === 'event' && entry[1] === 'newsletter_click')
+      .map(entry => entry[2]);
+    return list.length ? list[list.length - 1] : false;
+  }, null, { timeout: 10000 }).then(handle => handle.jsonValue());
 
   // Hostile sheet: every field tries to run code or smuggle in a bad link.
   console.log('Browser checks: hostile sheet');
@@ -348,6 +491,148 @@ async function browserChecks() {
     check('a link with no name is not reported', unnamedClicksAfter === unnamedClicksBefore,
       JSON.stringify({ before: unnamedClicksBefore, after: unnamedClicksAfter }));
     check('no errors (real listings)', problems.length === 0, problems.join(' | '));
+    await context.close();
+  }
+
+  // Newsletter click tracking: the redirect, the error cases, the
+  // generator, and proof that a click cannot hijack the offline homepage.
+  console.log('Browser checks: newsletter click tracking');
+  {
+    const goodQuery = '?c=2026-12-14&cat=food&item=westside_food_bank';
+    const expectedUrl = 'https://mwitham-gif.github.io/CCSM/newsletter/' + goodQuery;
+
+    // Happy path: the event fires with campaign, category, item and link,
+    // and the visitor lands on the mapped destination.
+    const happy = await newNewsletterPage('callback');
+    const happyClick = nlClickParams(happy.page);
+    await happy.page.goto(base + 'newsletter/' + goodQuery);
+    const click = await happyClick;
+    check('a newsletter click sends campaign, category, item and link_url',
+      click && click.params.campaign === '2026-12-14' && click.params.category === 'food' &&
+      click.params.item === 'westside_food_bank' && click.params.link_url === 'https://www.wsfb.org',
+      JSON.stringify(click && click.params));
+    check('a newsletter click is not also counted as a resource_click',
+      click && click.resourceClicks === 0, click ? String(click.resourceClicks) : 'no event');
+    await happy.page.waitForURL(/wsfb\.org/, { timeout: 5000 });
+    check('a newsletter click redirects to the mapped destination', /wsfb\.org/.test(happy.page.url()), happy.page.url());
+    check('no errors (newsletter happy path)', happy.problems.length === 0, happy.problems.join(' | '));
+    await happy.context.close();
+
+    // Analytics blocked or slow: the event is still queued and the 500 ms
+    // timer still sends the visitor on.
+    const blocked = await newNewsletterPage('empty');
+    const blockedClick = nlClickQueued(blocked.page);
+    await blocked.page.goto(base + 'newsletter/' + goodQuery);
+    const queued = await blockedClick;
+    check('a click is queued even when the analytics loader never answers',
+      queued && queued.campaign === '2026-12-14' && queued.item === 'westside_food_bank',
+      JSON.stringify(queued));
+    await blocked.page.waitForURL(/wsfb\.org/, { timeout: 5000 });
+    check('the redirect still happens on the timeout fallback', /wsfb\.org/.test(blocked.page.url()), blocked.page.url());
+    check('no errors (newsletter timeout fallback)', blocked.problems.length === 0, blocked.problems.join(' | '));
+    await blocked.context.close();
+
+    // Unknown item, and a category that does not match the filed entry:
+    // an error, no event, no redirect.
+    for (const [label, query] of [
+      ['unknown item', '?c=2026-12-14&cat=food&item=nope'],
+      ['tampered category', '?c=2026-12-14&cat=music_culture&item=westside_food_bank'],
+      ['unknown campaign', '?c=2026-12-21&cat=food&item=westside_food_bank']
+    ]) {
+      const bad = await newNewsletterPage('callback');
+      await bad.page.goto(base + 'newsletter/' + query);
+      await bad.page.waitForFunction(() => !document.getElementById('nl-error').hidden, null, { timeout: 5000 });
+      const badClicks = await bad.page.evaluate(() => (window.__nlEvents || [])
+        .filter(entry => entry.name === 'newsletter_click').length);
+      check(`${label} shows an error and sends no event`, badClicks === 0, String(badClicks));
+      check(`${label} does not redirect`, /newsletter\//.test(bad.page.url()), bad.page.url());
+      check(`no errors (${label})`, bad.problems.length === 0, bad.problems.join(' | '));
+      await bad.context.close();
+    }
+
+    // A destination smuggled into the address is ignored: the page only
+    // ever redirects to the address in links.json.
+    const injected = await newNewsletterPage('callback');
+    const injectedClick = nlClickParams(injected.page);
+    await injected.page.goto(base + 'newsletter/' + goodQuery + '&url=https://evil.example/');
+    const injectedParams = await injectedClick;
+    check('a destination in the address is ignored', injectedParams && injectedParams.params.link_url === 'https://www.wsfb.org',
+      JSON.stringify(injectedParams && injectedParams.params));
+    await injected.page.waitForURL(/wsfb\.org/, { timeout: 5000 });
+    check('an injected destination never becomes the redirect target', /wsfb\.org/.test(injected.page.url()), injected.page.url());
+    check('no errors (injected destination)', injected.problems.length === 0, injected.problems.join(' | '));
+    await injected.context.close();
+
+    // The link generator builds the right URL and links.json entries, and
+    // refuses a javascript: destination.
+    const gen = await newNewsletterPage('callback');
+    await gen.page.goto(base + 'newsletter/generator.html');
+    await gen.page.waitForFunction(() => document.querySelectorAll('#gen-category option').length === 7, null, { timeout: 5000 });
+    check('the generator offers the seven categories', true);
+    await gen.page.fill('#gen-campaign', '2026-12-14');
+    await gen.page.selectOption('#gen-category', 'food');
+    await gen.page.fill('#gen-item', 'westside_food_bank');
+    await gen.page.fill('#gen-url', 'https://www.wsfb.org');
+    await gen.page.click('#gen-generate');
+    const trackingUrl = await gen.page.inputValue('#gen-tracking-url');
+    check('the generator builds the right tracking URL', trackingUrl === expectedUrl, trackingUrl);
+    const entryJson = JSON.parse(await gen.page.inputValue('#gen-json'));
+    check('the generator builds the links.json entry',
+      entryJson.westside_food_bank && entryJson.westside_food_bank.category === 'food' &&
+      entryJson.westside_food_bank.url === 'https://www.wsfb.org', JSON.stringify(entryJson));
+    await gen.page.click('#gen-add');
+    const blockJson = JSON.parse(await gen.page.inputValue('#gen-block'));
+    check('the weekly list builds the links.json block',
+      blockJson['2026-12-14'] && blockJson['2026-12-14'].westside_food_bank &&
+      blockJson['2026-12-14'].westside_food_bank.url === 'https://www.wsfb.org', JSON.stringify(blockJson));
+    await gen.page.fill('#gen-url', 'javascript:alert(1)');
+    await gen.page.click('#gen-generate');
+    check('a javascript: destination is refused',
+      await gen.page.locator('#gen-errors').isVisible() && await gen.page.locator('#gen-output').isHidden());
+    check('no errors (generator)', gen.problems.length === 0, gen.problems.join(' | '));
+    await gen.context.close();
+  }
+
+  // The service worker must not save the redirect page as the homepage's
+  // offline copy: after a newsletter click, the guide still opens offline.
+  console.log('Browser checks: service worker and newsletter pages');
+  {
+    const context = await browser.newContext();
+    const csv = fs.readFileSync(path.join(ROOT, 'tests/fixtures/sample.csv'), 'utf8');
+    await context.route(/docs\.google\.com/, route => route.fulfill({ body: csv, contentType: 'text/csv', headers: { 'access-control-allow-origin': '*' } }));
+    await context.route(/googletagmanager\.com/, route => route.fulfill({ body: GTAG_STUB, contentType: 'text/javascript' }));
+    await context.route(/google-analytics\.com/, route => route.fulfill({ body: '', contentType: 'text/javascript' }));
+    await context.route(/wsfb\.org/, route => route.fulfill({ body: '<title>Westside Food Bank</title>', contentType: 'text/html' }));
+    const page = await context.newPage();
+    const problems = [];
+    page.on('pageerror', error => problems.push(`page error: ${error.message}`));
+    page.on('console', message => {
+      // Offline, scripts from other sites (the analytics loader) cannot
+      // load at all, so failed-resource noise is expected here; anything
+      // else — a page error or a security-policy violation — is real.
+      if (/Content Security Policy/i.test(message.text())) problems.push(message.text());
+      else if (message.type() === 'error' && !/Failed to load resource/.test(message.text())) problems.push(message.text());
+    });
+    await page.goto(base);
+    await page.waitForSelector('.card, .empty', { timeout: 15000 });
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.reload();
+    await page.waitForSelector('.card, .empty', { timeout: 15000 });
+    check('the service worker controls the page', await page.evaluate(() => Boolean(navigator.serviceWorker.controller)));
+    await page.goto(base + 'newsletter/?c=2026-12-14&cat=food&item=westside_food_bank');
+    await page.waitForURL(/wsfb\.org/, { timeout: 5000 });
+    await context.setOffline(true);
+    await page.goto(base);
+    await page.waitForSelector('#search, #nl-status', { timeout: 15000 });
+    // The offline copy must be the guide (it has the search box), not the
+    // redirect page (it has the redirect status). Cards are not asserted
+    // here: they need the sheet, and the sheet cannot be cached where the
+    // test browser has no network of its own.
+    check('a newsletter click does not replace the saved homepage',
+      await page.evaluate(() => Boolean(document.getElementById('search')) && !document.getElementById('nl-status')),
+      await page.title());
+    await context.setOffline(false);
+    check('no errors (service worker check)', problems.length === 0, problems.join(' | '));
     await context.close();
   }
 
