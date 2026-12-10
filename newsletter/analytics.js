@@ -14,6 +14,11 @@ window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
 gtag('js', new Date());
 
+// Set the title for every event, so reports name the newsletter and not the
+// guide (and a browser's page translation cannot rename it).
+document.title = 'CCSM Newsletter';
+gtag('set', { page_title: 'CCSM Newsletter' });
+
 // newsletter.js sends newsletter_click; this file only configures where it goes.
 gtag('config', 'G-DM0YGN2N7Q', {
   page_title: 'CCSM Newsletter',
