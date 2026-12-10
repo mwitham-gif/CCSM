@@ -276,8 +276,10 @@ async function browserChecks() {
   const nlClickParams = page => page.waitForFunction(() => {
     const found = (window.__nlEvents || []).filter(entry => entry.name === 'newsletter_click').pop();
     if (!found) return false;
+    const named = (window.__nlEvents || []).filter(entry => entry.name === found.params.item).pop();
     return {
       params: found.params,
+      itemEvent: named ? named.params : null,
       resourceClicks: (window.__nlEvents || []).filter(entry => entry.name === 'resource_click').length
     };
   }, null, { timeout: 10000 }).then(handle => handle.jsonValue());
@@ -514,6 +516,11 @@ async function browserChecks() {
       click && click.params.campaign === '2026-12-14' && click.params.category === 'food' &&
       click.params.item === 'westside_food_bank' && click.params.link_url === 'https://www.wsfb.org',
       JSON.stringify(click && click.params));
+    check('a newsletter click also sends an event named after the item, with the same parameters',
+      click && click.itemEvent && click.itemEvent.campaign === '2026-12-14' && click.itemEvent.category === 'food' &&
+      click.itemEvent.item === 'westside_food_bank' && click.itemEvent.link_url === 'https://www.wsfb.org' &&
+      click.itemEvent.transport_type === 'beacon' && typeof click.itemEvent.event_callback === 'undefined',
+      JSON.stringify(click && click.itemEvent));
     check('a newsletter click is not also counted as a resource_click',
       click && click.resourceClicks === 0, click ? String(click.resourceClicks) : 'no event');
     await happy.page.waitForURL(/wsfb\.org/, { timeout: 5000 });

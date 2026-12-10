@@ -18,6 +18,14 @@
 // the resident is never stuck here. If analytics is blocked outright, the
 // redirect happens immediately — the directory still works, the click is
 // simply not counted.
+//
+// A second event is sent alongside it, named after the item slug (for
+// example make_move_sing), with the same parameters, so each item shows up
+// as its own row in GA4's Events report without building an exploration.
+// GA4 event names allow only letters, digits and underscores, must start
+// with a letter and are at most 40 characters, so the slug is adapted to
+// fit (see itemEventName). This event carries no event_callback: only
+// newsletter_click decides when the redirect happens.
 (function () {
   'use strict';
 
@@ -30,6 +38,31 @@
   var errorTextEl = document.getElementById('nl-error-text');
 
   var redirected = false;
+
+  // Names GA4 keeps for itself, or that would double-count another event.
+  var RESERVED_EVENT_NAMES = [
+    'newsletter_click', 'resource_click', 'page_view', 'click', 'scroll',
+    'session_start', 'first_visit', 'first_open', 'user_engagement',
+    'screen_view', 'error', 'app_remove', 'app_update', 'app_clear_data',
+    'app_exception', 'in_app_purchase', 'notification_dismiss',
+    'notification_foreground', 'notification_open', 'notification_receive',
+    'os_update', 'ad_activeview', 'ad_click', 'ad_exposure', 'ad_impression',
+    'ad_query', 'adunit_exposure'
+  ];
+
+  // The item slug as a GA4 event name: hyphens become underscores, a slug
+  // that starts with a digit gets an item_ prefix, and the result is cut
+  // to 40 characters. Returns '' when no safe name can be made, in which
+  // case only newsletter_click is sent.
+  function itemEventName(item) {
+    var name = String(item || '').replace(/-/g, '_');
+    if (!/^[A-Za-z]/.test(name)) name = 'item_' + name;
+    name = name.slice(0, 40);
+    if (!/^[A-Za-z][A-Za-z0-9_]{0,39}$/.test(name)) return '';
+    if (/^(google_|firebase_|ga_)/i.test(name)) return '';
+    if (RESERVED_EVENT_NAMES.indexOf(name.toLowerCase()) !== -1) return '';
+    return name;
+  }
 
   function showError(message) {
     document.body.classList.remove('nl-quiet');
@@ -78,6 +111,21 @@
     } catch (error) {
       redirectTo(destination);
       return;
+    }
+    var itemEvent = itemEventName(item);
+    if (itemEvent) {
+      try {
+        window.gtag('event', itemEvent, {
+          campaign: campaign,
+          category: category,
+          item: item,
+          link_url: destination,
+          transport_type: 'beacon'
+        });
+      } catch (error) {
+        // The per-item event is extra. newsletter_click is already sent
+        // and the redirect is already scheduled, so carry on.
+      }
     }
     window.setTimeout(function () { redirectTo(destination); }, REDIRECT_TIMEOUT_MS);
   }

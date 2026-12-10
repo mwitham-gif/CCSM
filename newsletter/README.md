@@ -27,6 +27,13 @@ https://mwitham-gif.github.io/CCSM/newsletter/
    resident is never stuck here. Then it sends the browser on to the
    destination with `location.replace`, so the redirect page does not stay
    in the Back history.
+5. Alongside `newsletter_click` it sends a second event named after the
+   item slug (for example `make_move_sing`) with the same parameters, so
+   each item gets its own row in the Events report. GA4 event names allow
+   only letters, digits and underscores, start with a letter and are at
+   most 40 characters, so hyphens become underscores, a slug that starts
+   with a digit gets an `item_` prefix, and a slug that matches a name GA4
+   reserves (such as `page_view`) sends only `newsletter_click`.
 
 ## Security: why this is not an open redirect
 
@@ -124,7 +131,8 @@ resource guide's property:
 
 1. **Realtime** (Reports → Realtime): within a minute of the click, the
    "Event count by Event name" card should show `newsletter_click` with
-   a count of 1, and the page path will be `/CCSM/newsletter/`.
+   a count of 1, plus one `westside_food_bank` event for the item, and
+   the page path will be `/CCSM/newsletter/`.
 2. **DebugView** (Admin → DebugView, with debug mode on — open the test
    link with `?debug_mode=true` added, or use the GA Debugger
    extension): click the `newsletter_click` event to see its parameters —
