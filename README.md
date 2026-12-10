@@ -21,6 +21,7 @@ https://mwitham-gif.github.io/CCSM/
 - `sw.js` - service worker that saves the page and the sheet so the guide opens with no signal
 - `flyer/ccsm-qr.svg`, `flyer/ccsm-qr.png` - QR code for this site (printouts and flyers)
 - `tools/link-checker.gs` - monthly broken-link email, run from the Google Sheet (see "Monthly Link Check")
+- `newsletter/` - newsletter click tracking: redirect page, destination map (`links.json`), shared helpers and the staff link generator (see "Newsletter click tracking")
 - `tests/check.cjs` - automated safety checks (see "Safety Checks")
 
 ## How It Works
@@ -70,6 +71,29 @@ sheet. One-time setup (about five minutes):
    help@communitycorp.org within a few minutes.
 4. Choose `scheduleMonthlyCheck` and click **Run** once.
 
+## Newsletter click tracking
+
+The weekly Resident Services newsletter links through this site so clicks
+can be counted in GA4, without an email marketing platform. Full details
+live in `newsletter/README.md`; the short version:
+
+- A newsletter link points at `https://mwitham-gif.github.io/CCSM/newsletter/?c=2026-12-14&cat=food&item=westside_food_bank`
+  (campaign, category, item). The destination is never in the link.
+- `newsletter/links.json` maps each campaign and item to its destination.
+  The redirect page looks the destination up there, sends a
+  `newsletter_click` event (campaign, category, item, link_url), then
+  sends the resident on. An unknown item, a mismatched category or a
+  non-`https` destination shows an error instead of redirecting, so the
+  page cannot be abused as an open redirect.
+- The staff link generator is at
+  `https://mwitham-gif.github.io/CCSM/newsletter/generator.html`. It is
+  not linked from the public guide. Each week: generate the tracking
+  URLs, paste the `links.json` block into `links.json`, commit and push,
+  then click one link yourself before sending the newsletter.
+- Register `campaign`, `category`, `item` and `link_url` as event-scoped
+  custom dimensions in GA4 to report clicks by newsletter, category and
+  resource. No open tracking in this phase.
+
 ## Safety Checks
 
 `tests/check.cjs` runs on GitHub after every push (the **Actions** tab, and a
@@ -100,7 +124,11 @@ either way.
   footer and the could-not-load notice), `filter_select` (support-area filter buttons), and
   `resource_search` (the search box, 1.5s after typing stops, with
   `result_count`), plus `search_no_results` when a search matched nothing,
-  which shows needs the directory does not cover yet. Search terms
+  which shows needs the directory does not cover yet. The newsletter
+  redirect page sends a fourth event, `newsletter_click` (campaign,
+  category, item, link_url — see `newsletter/README.md`), kept separate
+  from `resource_click` so website clicks and newsletter clicks never mix
+  in a report. Search terms
   are sent to Google as typed, so anything a visitor enters there leaves the
   site, with these exceptions: searches about abuse,
   immigration status, self-harm, or sexual and reproductive health, and
@@ -128,8 +156,10 @@ either way.
   language and shared links all report one title.
 - To see the event parameters in reports, register them as event-scoped
   custom dimensions (Admin → Custom definitions): `resource_name`,
-  `resource_category`, `click_type`, `link_url`, `filter_name`, `search_term`; and
-  `result_count` as an event-scoped custom metric.
+  `resource_category`, `click_type`, `link_url`, `filter_name`, `search_term`;
+  and `result_count` as an event-scoped custom metric. The newsletter
+  event needs `campaign`, `category` and `item` registered the same way;
+  `link_url` is already registered for `resource_click`.
 - No other third-party tracking, and no advertising tags.
 - On domestic violence views only (the Domestic violence filter, or a shared
   domestic violence resource), a Quick exit button stays on screen (bottom
