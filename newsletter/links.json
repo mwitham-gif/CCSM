@@ -1,1 +1,90 @@
-{"2026-12-14":{"westside_food_bank":{"category":"food","url":"https://www.wsfb.org"}}}
+{
+  "2026-12-14": {
+    "westside_food_bank": {
+      "category": "food",
+      "url": "https://www.wsfb.org"
+    }
+  },
+  "2026-12-07": {
+    "westside_food_bank_directory": {
+      "category": "food",
+      "url": "https://www.wsfb.org/need-food-help/"
+    },
+    "mt_olive_pantry": {
+      "category": "food",
+      "url": "https://www.wsfb.org/our-services/need-food-help/"
+    },
+    "vfc_free_food_market_colen": {
+      "category": "food",
+      "url": "https://venicefamilyclinic.org/community-event/free-food-market-distribucion-de-alimentos-5-2/2026-12-10/"
+    },
+    "virginia_ave_park_pantry": {
+      "category": "food",
+      "url": "https://www.wsfb.org/our-services/need-food-help/"
+    },
+    "menorah_lighting_promenade": {
+      "category": "music_culture",
+      "url": "https://www.santamonica.com/event/menorah-lighting-at-third-street-promenade/2026-12-10/"
+    },
+    "mccabes_love_supreme_electric": {
+      "category": "music_culture",
+      "url": "https://www.mccabes.com/product/a-love-supreme-electric/"
+    },
+    "twanguero_christmas": {
+      "category": "music_culture",
+      "url": "https://www.santamonica.com/event/christmas-with-el-twanguero-live-in-santa-monica/"
+    },
+    "holiday_cheer_pier": {
+      "category": "kids_family",
+      "url": "https://www.nbclosangeles.com/the-scene/three-merry-thursdays-celebrate-holiday-cheer-on-the-pier-in-santa-monica/3977894/"
+    },
+    "libros_con_amigos": {
+      "category": "kids_family",
+      "url": "https://smpl.bibliocommons.com/v2/events/6adbd6e19d27a0004552f611"
+    },
+    "make_move_sing": {
+      "category": "kids_family",
+      "url": "https://www.smdp.com/annenberg-community-beach-house-hosts-free-holiday-afternoon-of-music-card-making-dec-13/"
+    },
+    "vfc_vaccine_clinic": {
+      "category": "health_wellness",
+      "url": "https://venicefamilyclinic.org/community-event/vaccine-clinic-clinica-de-vacunas/2026-12-10/"
+    },
+    "nami_family_group_thu": {
+      "category": "health_wellness",
+      "url": "https://namiwla.org/calendar/family-support-group-via-zoom-81/"
+    },
+    "nami_family_group_sat": {
+      "category": "health_wellness",
+      "url": "https://namiwla.org/calendar/saturday-family-group-via-zoom-116/"
+    },
+    "coser_y_cantar": {
+      "category": "adults_meetups",
+      "url": "https://smpl.bibliocommons.com/v2/events/6ab2b0820fe10113c0030e2b"
+    },
+    "main_street_walk": {
+      "category": "adults_meetups",
+      "url": "https://www.santamonica.com/event/main-street-walk/2026-12-12"
+    },
+    "human_library": {
+      "category": "adults_meetups",
+      "url": "https://smpl.bibliocommons.com/v2/events/6adbda9a9d27a0004552f758"
+    },
+    "makers_hive_market": {
+      "category": "adults_meetups",
+      "url": "https://www.santamonica.com/event/makers-hive-market/2026-12-13"
+    },
+    "homegrown_sneak_peek": {
+      "category": "art",
+      "url": "https://bergamotstation.com/exhibitions/2026/sneakpeek/homegrown"
+    },
+    "peter_stephens_song_book": {
+      "category": "art",
+      "url": "https://bergamotstation.com/exhibitions/2026/11/25/song-book-a-solo-exhibition-of-new-paintings-by-peter-stephens"
+    },
+    "herstory_exhibit": {
+      "category": "art",
+      "url": "https://santamonicahistory.org/exhibitions/exhibitions-current/herstory/"
+    }
+  }
+}
