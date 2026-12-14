@@ -1,0 +1,194 @@
+{
+  "campaign": "2026-12-14",
+  "date_range": "Dec 14 &ndash; 20, 2026",
+  "intro": "It is a cozy holiday week in Santa Monica, with a festive Pier night on Thursday, a jazz show at BroadStage on Saturday and plenty of book groups and online support groups to keep you connected.",
+  "signoff": "We hope this week brings you a little rest, good company and some holiday cheer close to home.",
+  "sections": [
+    {
+      "name": "Free Food This Week",
+      "category": "food",
+      "food_note": true,
+      "items": [
+        {
+          "slug": "westside_food_bank_directory",
+          "pill": "ALL WEEK",
+          "title": "Find Free Food Near You: Westside Food Bank Directory",
+          "meta": "All week &middot; Westside Food Bank &middot; Sites across the Westside",
+          "desc": "Find pantries and meal programs near you, with days and hours for each site.",
+          "link": "See all food resources",
+          "url": "https://www.wsfb.org/need-food-help/"
+        }
+      ]
+    },
+    {
+      "name": "Music & Culture",
+      "category": "music_culture",
+      "food_note": false,
+      "items": [
+        {
+          "slug": "lyric_chorus_songs_of_season",
+          "pill": "THU",
+          "title": "Lyric Chorus: Songs of the Season",
+          "meta": "Thu, Dec 17 &middot; 11 AM&ndash;12 PM &middot; Main Library, 601 Santa Monica Blvd",
+          "desc": "Join the Lyric Chorus for a midday program of seasonal songs at the library.",
+          "link": "Event details &rsaquo;",
+          "url": "https://smpl.bibliocommons.com/v2/events/6adbd82f035faf0033de9eb5"
+        },
+        {
+          "slug": "shoreside_live_music_dec19",
+          "pill": "SAT",
+          "title": "Live Music at Shoreside Restaurant",
+          "meta": "Sat, Dec 19 &middot; 6&ndash;9 PM &middot; 1515 Ocean Ave &middot; Cost not listed, see link",
+          "desc": "An evening of live music at an Ocean Avenue restaurant and bar, a few blocks from the beach.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.santamonica.com/event/live-music-at-shoreside-restaurant/2026-12-19"
+        },
+        {
+          "slug": "hot_sardines_holiday_stomp",
+          "pill": "SAT",
+          "title": "The Hot Sardines: Holiday Stomp",
+          "meta": "Sat, Dec 19 &middot; 7:30&ndash;9:30 PM &middot; BroadStage, 1310 11th St &middot; Ticketed, see link",
+          "desc": "A hot jazz band brings its holiday show to BroadStage for an evening of swing and seasonal favorites.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.santamonica.com/event/the-hot-sardines-holiday-stomp"
+        }
+      ]
+    },
+    {
+      "name": "Kids & Families",
+      "category": "kids_family",
+      "food_note": false,
+      "items": [
+        {
+          "slug": "wintote_wonderland_tote_bag",
+          "pill": "MON",
+          "title": "Win-Tote Wonderland Tote Bag Decorating",
+          "meta": "Mon, Dec 14 &middot; 4&ndash;5 PM &middot; Main Library, 601 Santa Monica Blvd",
+          "desc": "Teens and kids decorate a tote bag at the library, a nice handmade gift idea for the holidays.",
+          "link": "Event details &rsaquo;",
+          "url": "https://smpl.bibliocommons.com/v2/events/6adbd264035faf0033de9d91"
+        },
+        {
+          "slug": "montana_teen_book_group",
+          "pill": "TUE",
+          "title": "Teen Book Group: The Lion, the Witch &amp; the Wardrobe",
+          "meta": "Tue, Dec 15 &middot; 6&ndash;7 PM &middot; Montana Branch Library, 1704 Montana Ave",
+          "desc": "Teens gather to talk about a classic fantasy adventure with other readers.",
+          "link": "Event details &rsaquo;",
+          "url": "https://smpl.bibliocommons.com/v2/events/6adbd33f9dbc2b002c90a0db"
+        },
+        {
+          "slug": "holiday_cheer_pier_dec17",
+          "pill": "THU",
+          "title": "Holiday Cheer on the Pier: Sandy Cane Lane",
+          "meta": "Thu, Dec 17 &middot; 3:30&ndash;9 PM &middot; Santa Monica Pier, 200 Santa Monica Pier",
+          "desc": "The season finale of the Pier&rsquo;s holiday Thursdays, with live music, photos with Santa, a sand sculpture and a car decorating contest.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.santamonica.com/event/holiday-cheer-on-the-pier-3/2026-12-17/"
+        }
+      ]
+    },
+    {
+      "name": "Health & Wellness",
+      "category": "health_wellness",
+      "food_note": false,
+      "items": [
+        {
+          "slug": "vfc_insurance_walk_ins",
+          "pill": "TUE",
+          "title": "Health Insurance Enrollment Walk-ins",
+          "meta": "Tue, Dec 15 &middot; 3&ndash;6 PM &middot; Simms/Mann Health &amp; Wellness Center, 2509 Pico Blvd",
+          "desc": "Venice Family Clinic staff help with health insurance enrollment on a walk-in basis.",
+          "link": "Event details &rsaquo;",
+          "url": "https://venicefamilyclinic.org/community-event/health-insurance-enrollment-inscripcion-al-seguro-medico-5/2026-12-15/"
+        },
+        {
+          "slug": "nami_grupo_apoyo_familiares",
+          "pill": "WED",
+          "title": "Grupo de Apoyo Para Familiares (en espa&ntilde;ol)",
+          "meta": "Wed, Dec 16 &middot; 5:30&ndash;6:30 PM &middot; Online",
+          "desc": "A Spanish language support group for family members of people living with mental health conditions, from NAMI Westside Los Angeles.",
+          "link": "Event details &rsaquo;",
+          "url": "https://namiwla.org/calendar/grupo-de-apoyo-para-familiares-virtual-149/"
+        },
+        {
+          "slug": "nami_peer_game_night",
+          "pill": "FRI",
+          "title": "NAMI Peer Game Night",
+          "meta": "Fri, Dec 18 &middot; 7&ndash;9 PM &middot; Online via Zoom",
+          "desc": "A relaxed evening of games and connection with peers, hosted by NAMI Westside Los Angeles. Their programs pause for winter break starting Dec 21.",
+          "link": "Event details &rsaquo;",
+          "url": "https://namiwla.org/calendar/peer-game-night-141/"
+        }
+      ]
+    },
+    {
+      "name": "Adults & Meet-ups",
+      "category": "adults_meetups",
+      "food_note": false,
+      "items": [
+        {
+          "slug": "virtual_book_group_dec14",
+          "pill": "MON",
+          "title": "Virtual Book Group",
+          "meta": "Mon, Dec 14 &middot; 7&ndash;8:30 PM &middot; Online",
+          "desc": "Chat about books with fellow readers from home, hosted by the Santa Monica Public Library. Registration is required: email library@santamonica.gov.",
+          "link": "Event details &rsaquo;",
+          "url": "https://smpl.bibliocommons.com/v2/events/6adbdb2a96ec3a003adc8a6c"
+        },
+        {
+          "slug": "notable_fiction_book_group",
+          "pill": "THU",
+          "title": "Notable Fiction Book Group",
+          "meta": "Thu, Dec 17 &middot; 5:30&ndash;7 PM &middot; Ocean Park Branch Library, 2601 Main St",
+          "desc": "An evening book discussion at the Ocean Park Branch for readers of all kinds of fiction.",
+          "link": "Event details &rsaquo;",
+          "url": "https://smpl.bibliocommons.com/v2/events/6adbdb959dbc2b002c90a260"
+        },
+        {
+          "slug": "marion_davies_guest_house_tour_dec19",
+          "pill": "SAT",
+          "title": "Tour of the Marion Davies Guest House",
+          "meta": "Sat, Dec 19 &middot; 12&ndash;2 PM &middot; Annenberg Community Beach House, 415 Pacific Coast Hwy &middot; {FREE}",
+          "desc": "Drop in for a 20 minute docent led tour of the historic guest house on the beach. Walk ups are welcome for groups of up to six.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.santamonica.com/event/tour-of-the-marion-davies-guest-house/2026-12-19"
+        }
+      ]
+    },
+    {
+      "name": "Art",
+      "category": "art",
+      "food_note": false,
+      "items": [
+        {
+          "slug": "mixed_messages_krull",
+          "pill": "THRU JAN 9",
+          "title": "Ann Chamberlin: &ldquo;Mixed Messages&rdquo; at Craig Krull Gallery",
+          "meta": "Through Sat, Jan 9 &middot; Tue&ndash;Fri 10 AM&ndash;5:30 PM, Sat 11 AM&ndash;5:30 PM &middot; Bergamot Station, 2525 Michigan Ave, B3",
+          "desc": "A solo show by Ann Chamberlin at one of Bergamot Station&rsquo;s long running galleries. Closed Sunday and Monday.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.artrabbit.com/events/ann-chamberlin-mixed-messages"
+        },
+        {
+          "slug": "transitions_studio_3026",
+          "pill": "THRU JAN 10",
+          "title": "&ldquo;Transitions&rdquo; at Studio 3026",
+          "meta": "Through Sun, Jan 10 &middot; Tue&ndash;Sun 10 AM&ndash;6 PM &middot; Airport Arts Center, 3026 Airport Ave",
+          "desc": "Work by Santa Monica artists Tanja Rector, John Goetz and Jody Zellen, who trained in the Studios 2900 building and celebrate the community of the Santa Monica Studios.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.artrabbit.com/events/transitions-exhibition"
+        },
+        {
+          "slug": "visual_mischief_lurie",
+          "pill": "THRU JAN 16",
+          "title": "&ldquo;Visual Mischief&rdquo; at Bruce Lurie Gallery",
+          "meta": "Through Sat, Jan 16 &middot; Tue&ndash;Fri 11 AM&ndash;5 PM, Sat 12&ndash;6 PM &middot; 608 Santa Monica Blvd",
+          "desc": "New work by Patrick Guettas, now on view downtown. Stop by during gallery hours this week.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.smdp.com/bruce-lurie-gallery-opens-patrick-guettas-visual-mischief-with-dec-12-holiday-party/"
+        }
+      ]
+    }
+  ]
+}
