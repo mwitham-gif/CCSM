@@ -7,6 +7,70 @@
     "westside_food_bank_home": {
       "category": "food",
       "url": "https://www.wsfb.org"
+    },
+    "westside_food_bank_directory": {
+      "category": "food",
+      "url": "https://www.wsfb.org/need-food-help/"
+    },
+    "people_concern_pantry": {
+      "category": "food",
+      "url": "https://www.wsfb.org/need-food-help/"
+    },
+    "church_on_pearl_pantry": {
+      "category": "food",
+      "url": "https://www.wsfb.org/need-food-help/"
+    },
+    "lyric_chorus_songs_of_season": {
+      "category": "music_culture",
+      "url": "https://smpl.bibliocommons.com/v2/events/6adbd82f035faf0033de9eb5"
+    },
+    "shoreside_live_music_dec19": {
+      "category": "music_culture",
+      "url": "https://www.santamonica.com/event/live-music-at-shoreside-restaurant/2026-12-19"
+    },
+    "hot_sardines_holiday_stomp": {
+      "category": "music_culture",
+      "url": "https://www.santamonica.com/event/the-hot-sardines-holiday-stomp"
+    },
+    "wintote_wonderland_tote_bag": {
+      "category": "kids_family",
+      "url": "https://smpl.bibliocommons.com/v2/events/6adbd264035faf0033de9d91"
+    },
+    "montana_teen_book_group": {
+      "category": "kids_family",
+      "url": "https://smpl.bibliocommons.com/v2/events/6adbd33f9dbc2b002c90a0db"
+    },
+    "holiday_cheer_pier_dec17": {
+      "category": "kids_family",
+      "url": "https://www.santamonica.com/event/holiday-cheer-on-the-pier-3/2026-12-17/"
+    },
+    "vfc_insurance_walk_ins": {
+      "category": "health_wellness",
+      "url": "https://venicefamilyclinic.org/community-event/health-insurance-enrollment-inscripcion-al-seguro-medico-5/2026-12-15/"
+    },
+    "nami_grupo_apoyo_familiares": {
+      "category": "health_wellness",
+      "url": "https://namiwla.org/calendar/grupo-de-apoyo-para-familiares-virtual-149/"
+    },
+    "nami_peer_game_night": {
+      "category": "health_wellness",
+      "url": "https://namiwla.org/calendar/peer-game-night-141/"
+    },
+    "virtual_book_group_dec14": {
+      "category": "adults_meetups",
+      "url": "https://smpl.bibliocommons.com/v2/events/6adbdb2a96ec3a003adc8a6c"
+    },
+    "notable_fiction_book_group": {
+      "category": "adults_meetups",
+      "url": "https://smpl.bibliocommons.com/v2/events/6adbdb959dbc2b002c90a260"
+    },
+    "downtown_walking_tour_dec19": {
+      "category": "adults_meetups",
+      "url": "https://www.santamonica.com/event/downtown-walking-tour/2026-12-19"
+    },
+    "visual_mischief_lurie": {
+      "category": "art",
+      "url": "https://www.smdp.com/bruce-lurie-gallery-opens-patrick-guettas-visual-mischief-with-dec-12-holiday-party/"
     }
   },
   "2026-12-07": {
