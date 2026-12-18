@@ -138,14 +138,22 @@ either way.
   turned off in the page code. This is the one exception to the rules
   below, and it is worth keeping in mind for an audience that reaches the site
   by scanning a flyer for housing, food, or legal help.
-- Clicks are recorded in full for every listing, domestic violence listings
-  included: `resource_click` sends the listing's name, category and link, and
-  GA4's Enhanced measurement → Outbound clicks may stay on (it records the
-  address of every link to another site). This was a deliberate choice in
-  October 2026 so staff can see which resources residents use.
+- Clicks and shares are recorded by resource, except domestic violence.
+  `resource_click` sends the listing's name, key (its share slug), category
+  and link. Two more events send the same name, key and category:
+  `resource_share` (Copy link, with `share_method`) and `shared_link_open`
+  (someone opened a shared link, sent once per visit). A listing counts as
+  domestic violence when its category is Domestic Violence or its name has
+  "DV" or "domestic violence" in it (`isPrivateTrackResource` in `app.js`).
+  Those listings are still counted, under their category, but `resource_name`,
+  `resource_key` and `link_url` are sent as `(withheld)`. Before December 2026
+  domestic violence clicks were recorded in full, so older GA4 data may still
+  hold those names. GA4's Enhanced measurement → Outbound clicks records the
+  address of every outside link on its own, which would undo this, so keep it
+  off.
 - Every `resource_click` carries `resource_name`, `resource_category`,
-  `click_type` (`call`, `website`, `email`, `report` or `share_email`) and
-  `link_url`. Name and category are the sheet's English name and category
+  `click_type` (`call`, `website`, `email`, `report` or `share_email`),
+  `resource_key` and `link_url`. Name and category are the sheet's English name and category
   key, read from `data-track-name` / `data-track-category` on the card, so a
   listing is one row whether it was clicked in English, in Spanish or after
   the browser translated the page. A link with no name sends `unknown`, and
@@ -155,7 +163,7 @@ either way.
   language and shared links all report one title.
 - To see the event parameters in reports, register them as event-scoped
   custom dimensions (Admin → Custom definitions): `resource_name`,
-  `resource_category`, `click_type`, `link_url`, `filter_name`, `search_term`;
+  `resource_key`, `resource_category`, `click_type`, `share_method`, `link_url`, `filter_name`, `search_term`;
   and `result_count` as an event-scoped custom metric. The newsletter
   event needs `campaign`, `category` and `item` registered the same way;
   `link_url` is already registered for `resource_click`.
