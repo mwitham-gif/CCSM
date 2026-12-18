@@ -378,6 +378,29 @@ async function browserChecks() {
     check('share keys are unique', new Set(keys).size === keys.length, keys.join(', '));
   }
 
+  // A "slug" column in the sheet picks the share key, unsafe or duplicate
+  // keys fall back to the automatic one, and old keys keep working.
+  console.log('Browser checks: sheet slug column');
+  {
+    const { context, page, problems } = await openWith('tests/fixtures/slugs.csv');
+    const keys = await page.evaluate(() => resources.map(resource => getShareKey(resource)));
+    check('a sheet slug becomes the share key', keys[0] === 'mode', keys.join(', '));
+    check('the first listing to claim a sheet slug keeps it', keys[1] === 'pantry', keys.join(', '));
+    check('a duplicate sheet slug falls back to the automatic key', keys[2] === 'example-pantry-two', keys.join(', '));
+    check('an unsafe sheet slug falls back to the automatic key', keys[3] === 'example-clinic', keys.join(', '));
+    check('a blank sheet slug uses the automatic key', keys[4] === 'example-library', keys.join(', '));
+    check('no errors (sheet slug column)', problems.length === 0, problems.join(' | '));
+    await context.close();
+
+    const viaSlug = await openWith('tests/fixtures/slugs.csv', '?share=mode');
+    check('a sheet slug link opens the resource', (await viaSlug.page.locator('.share-hero').count()) === 1 && /Rides for seniors/.test(await viaSlug.page.locator('.card').first().innerText()));
+    await viaSlug.context.close();
+
+    const viaAuto = await openWith('tests/fixtures/slugs.csv', '?share=mode-senior-disability');
+    check('the automatic key from before still opens a listing that now has a sheet slug', (await viaAuto.page.locator('.share-hero').count()) === 1);
+    await viaAuto.context.close();
+  }
+
   // Privacy: what reaches Google Analytics.
   console.log('Browser checks: privacy');
   {
