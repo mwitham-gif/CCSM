@@ -319,6 +319,7 @@ const FIELD_ALIASES = {
   notes_es: ['notes_es', 'notes es', 'eligibility es', 'requirements es', 'notas', 'notas_es'],
   tags: ['tags', 'tag', 'highlights', 'quick tags', 'quick_tag', 'quick tags'],
   tags_es: ['tags_es', 'tags es', 'tag es', 'highlights es', 'etiquetas', 'etiquetas_es'],
+  slug: ['slug', 'share key', 'link key', 'url key'],
 };
 
 const CATEGORY_ALIASES = {
@@ -376,9 +377,12 @@ function getBasePageUrl() {
 // words are added until each is unique, then a number as a last resort.
 const SLUG_STOPWORDS = new Set(['a', 'an', 'and', 'at', 'for', 'in', 'of', 'on', 'or', 'the', 'to']);
 const SLUG_START_WORDS = 3;
+const SHEET_SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const SHEET_SLUG_MAX = 40;
 let slugCacheSource = null;
 let slugByResource = new Map();
 let resourceBySlug = new Map();
+let resourceByOldSlug = new Map();
 
 function getSlugWords(resource) {
   return getField(resource, 'name')
@@ -397,6 +401,7 @@ function buildSlugs() {
   slugCacheSource = resources;
   slugByResource = new Map();
   resourceBySlug = new Map();
+  resourceByOldSlug = new Map();
 
   const wordLists = resources.map(resource => {
     const all = getSlugWords(resource);
@@ -404,7 +409,20 @@ function buildSlugs() {
     return meaningful.length ? meaningful : all;
   });
 
+  // A "slug" column in the sheet wins over the automatic key, so a listing
+  // can be renamed without breaking its link. Only clean keys are used
+  // (lowercase letters, digits and single hyphens), and the first listing to
+  // claim a key keeps it. Everything else falls back to the automatic key.
+  resources.forEach(resource => {
+    const wanted = getField(resource, 'slug').toLowerCase();
+    if (SHEET_SLUG_PATTERN.test(wanted) && wanted.length <= SHEET_SLUG_MAX && !resourceBySlug.has(wanted)) {
+      slugByResource.set(resource, wanted);
+      resourceBySlug.set(wanted, resource);
+    }
+  });
+
   resources.forEach((resource, index) => {
+    if (slugByResource.has(resource)) return;
     const words = wordLists[index];
     let count = Math.min(SLUG_START_WORDS, words.length);
     let slug = words.slice(0, count).join('-');
@@ -421,6 +439,17 @@ function buildSlugs() {
     }
     slugByResource.set(resource, candidate);
     resourceBySlug.set(candidate, resource);
+  });
+
+  // A listing that got a sheet slug keeps answering to the automatic key it
+  // had before, so links already shared do not break.
+  resources.forEach((resource, index) => {
+    if (!getField(resource, 'slug')) return;
+    const words = wordLists[index];
+    const old = words.slice(0, Math.min(SLUG_START_WORDS, words.length)).join('-');
+    if (old && !resourceBySlug.has(old) && !resourceByOldSlug.has(old)) {
+      resourceByOldSlug.set(old, resource);
+    }
   });
 }
 
@@ -1076,7 +1105,9 @@ function getShareModeResource() {
   buildSlugs();
   // Short keys are the normal link. The full-name form is kept so links
   // already texted, printed or emailed keep working.
-  return resourceBySlug.get(shareResourceKey.toLowerCase())
+  const key = shareResourceKey.toLowerCase();
+  return resourceBySlug.get(key)
+    || resourceByOldSlug.get(key)
     || resources.find(resource => getField(resource, 'name') === shareResourceKey)
     || null;
 }
