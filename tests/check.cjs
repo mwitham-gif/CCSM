@@ -347,6 +347,37 @@ async function browserChecks() {
     await context.close();
   }
 
+  // Short share links: a readable key opens the resource, old full-name
+  // links still work, and the copied link is the short form.
+  console.log('Browser checks: short share links');
+  {
+    const short = await openWith('tests/fixtures/hostile.csv', '?share=safe-house');
+    check('a short ?share= key opens the shared resource', (await short.page.locator('.share-hero').count()) === 1 && /Confidential shelter/.test(await short.page.locator('.card').first().innerText()));
+    check('short share link raises no errors', short.problems.length === 0, short.problems.join(' | '));
+    await short.context.close();
+
+    const upper = await openWith('tests/fixtures/hostile.csv', '?share=Safe-House');
+    check('a short key is not case sensitive', (await upper.page.locator('.share-hero').count()) === 1);
+    await upper.context.close();
+
+    const legacy = await openWith('tests/fixtures/hostile.csv', '?share=Safe%20House');
+    check('an old full-name ?share= link still opens the resource', (await legacy.page.locator('.share-hero').count()) === 1 && /Confidential shelter/.test(await legacy.page.locator('.card').first().innerText()));
+    await legacy.context.close();
+
+    const missing = await openWith('tests/fixtures/hostile.csv', '?share=missing-resource');
+    check('an unknown short key shows the helpful fallback', (await missing.page.locator('.share-hero').count()) === 0 && (await missing.page.locator('.empty').count()) === 1);
+    await missing.context.close();
+
+    const keys = await (async () => {
+      const { context, page } = await openWith('tests/fixtures/sample.csv');
+      const found = await page.evaluate(() => resources.map(resource => getShareKey(resource)));
+      await context.close();
+      return found;
+    })();
+    check('every share key is short, lowercase and URL safe', keys.length > 0 && keys.every(key => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(key) && key.length <= 40), keys.join(', '));
+    check('share keys are unique', new Set(keys).size === keys.length, keys.join(', '));
+  }
+
   // Privacy: what reaches Google Analytics.
   console.log('Browser checks: privacy');
   {
