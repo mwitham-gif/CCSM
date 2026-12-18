@@ -401,6 +401,47 @@ async function browserChecks() {
     await viaAuto.context.close();
   }
 
+  // Resource tracking: every click and share carries the resource key, but
+  // domestic violence listings (by category or by DV in the name) are
+  // counted with the name, key and link withheld.
+  console.log('Browser checks: resource tracking');
+  {
+    const { context, page, problems } = await openWith('tests/fixtures/tracking.csv');
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(base).origin });
+    const events = name => page.evaluate(wanted => (window.dataLayer || []).map(entry => Array.from(entry)).filter(entry => entry[0] === 'event' && entry[1] === wanted).map(entry => entry[2]), name);
+    await page.evaluate(() => document.querySelectorAll('.card a').forEach(link => link.addEventListener('click', event => event.preventDefault())));
+
+    await page.locator('.card', { hasText: 'Example Food Pantry' }).locator('.btn-web').click();
+    await page.locator('.card', { hasText: 'Example Shelter' }).locator('.btn-web').click();
+    await page.locator('.card', { hasText: 'Walk-In Clinic' }).locator('.btn-web').click();
+    const clicks = await events('resource_click');
+    check('a normal listing click sends its name, key and link', clicks[0] && clicks[0].resource_name === 'Example Food Pantry' && clicks[0].resource_key === 'example-food-pantry' && clicks[0].link_url === 'https://example.org/pantry', JSON.stringify(clicks[0]));
+    check('a domestic violence category click withholds name, key and link', clicks[1] && clicks[1].resource_name === '(withheld)' && clicks[1].resource_key === '(withheld)' && clicks[1].link_url === '(withheld)' && clicks[1].resource_category === 'Domestic Violence', JSON.stringify(clicks[1]));
+    check('a listing with DV in its name is withheld even under another category', clicks[2] && clicks[2].resource_name === '(withheld)' && clicks[2].resource_key === '(withheld)' && clicks[2].link_url === '(withheld)' && clicks[2].resource_category === 'Legal', JSON.stringify(clicks[2]));
+
+    for (const [label, text] of [['a normal listing', 'Example Food Pantry'], ['a domestic violence listing', 'Example Shelter']]) {
+      const card = page.locator('.card', { hasText: text });
+      await card.locator('.btn-share').click();
+      await card.locator('button[data-copy-index]').click();
+      await page.waitForTimeout(150);
+    }
+    const shares = await events('resource_share');
+    check('copying a link is counted with the resource key', shares[0] && shares[0].resource_key === 'example-food-pantry' && shares[0].share_method === 'copy_link', JSON.stringify(shares[0]));
+    check('copying a domestic violence link is counted with name and key withheld', shares[1] && shares[1].resource_name === '(withheld)' && shares[1].resource_key === '(withheld)', JSON.stringify(shares[1]));
+    check('no errors (resource tracking)', problems.length === 0, problems.join(' | '));
+    await context.close();
+
+    const opened = await openWith('tests/fixtures/tracking.csv', '?share=example-food-pantry');
+    const openEvents = await opened.page.evaluate(() => (window.dataLayer || []).map(entry => Array.from(entry)).filter(entry => entry[0] === 'event' && entry[1] === 'shared_link_open').map(entry => entry[2]));
+    check('opening a shared link is counted once with its key', openEvents.length === 1 && openEvents[0].resource_key === 'example-food-pantry', JSON.stringify(openEvents));
+    await opened.context.close();
+
+    const openedPrivate = await openWith('tests/fixtures/tracking.csv', '?share=example-shelter');
+    const privateEvents = await openedPrivate.page.evaluate(() => (window.dataLayer || []).map(entry => Array.from(entry)).filter(entry => entry[0] === 'event' && entry[1] === 'shared_link_open').map(entry => entry[2]));
+    check('opening a shared domestic violence link withholds the name and key', privateEvents.length === 1 && privateEvents[0].resource_name === '(withheld)' && privateEvents[0].resource_key === '(withheld)', JSON.stringify(privateEvents));
+    await openedPrivate.context.close();
+  }
+
   // Privacy: what reaches Google Analytics.
   console.log('Browser checks: privacy');
   {
@@ -441,8 +482,8 @@ async function browserChecks() {
     await second.page.evaluate(() => document.querySelector('.card .btn-web')?.addEventListener('click', event => event.preventDefault()));
     await second.page.click('.card .btn-web');
     const click = await second.page.evaluate(() => (window.dataLayer || []).map(entry => Array.from(entry)).filter(entry => entry[1] === 'resource_click').pop());
-    check('a click on a domestic violence listing is counted with its name and link',
-      Boolean(click) && click[2].resource_name !== '(withheld)' && /^https:\/\//.test(click[2].link_url), JSON.stringify(click && click[2]));
+    check('a click on a domestic violence listing is counted by category only, with no name, key or link',
+      Boolean(click) && click[2].resource_name === '(withheld)' && click[2].resource_key === '(withheld)' && click[2].link_url === '(withheld)' && click[2].resource_category === 'Domestic Violence', JSON.stringify(click && click[2]));
     check('no errors (privacy checks)', problems.length === 0 && second.problems.length === 0, [...problems, ...second.problems].join(' | '));
     await second.context.close();
   }

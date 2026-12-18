@@ -379,6 +379,7 @@ const SLUG_STOPWORDS = new Set(['a', 'an', 'and', 'at', 'for', 'in', 'of', 'on',
 const SLUG_START_WORDS = 3;
 const SHEET_SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const SHEET_SLUG_MAX = 40;
+let sharedOpenTracked = false;
 let slugCacheSource = null;
 let slugByResource = new Map();
 let resourceBySlug = new Map();
@@ -456,6 +457,27 @@ function buildSlugs() {
 function getShareKey(resource) {
   buildSlugs();
   return slugByResource.get(resource) || encodeURIComponent(getField(resource, 'name').trim());
+}
+
+// Listings that must never be named in analytics: the Domestic Violence
+// category, and any listing with DV in its name (a legal clinic for DV
+// survivors is filed under Legal, for example). Their clicks and shares are
+// still counted, under their category, with the name, key and link withheld.
+const PRIVATE_TRACK_NAME = /\bdv\b|domestic violence|violencia dom[eé]stica/i;
+
+function isPrivateTrackResource(resource) {
+  return normalizeCategory(resource) === 'Domestic Violence'
+    || PRIVATE_TRACK_NAME.test(getField(resource, 'name'));
+}
+
+function trackResourceEvent(eventName, resource, extra) {
+  if (typeof gtag !== 'function') return;
+  const hidden = isPrivateTrackResource(resource);
+  gtag('event', eventName, Object.assign({
+    resource_name: hidden ? '(withheld)' : getField(resource, 'name'),
+    resource_key: hidden ? '(withheld)' : getShareKey(resource),
+    resource_category: normalizeCategory(resource),
+  }, extra || {}));
 }
 
 function getSharePageUrl(resource) {
@@ -690,11 +712,13 @@ async function copyResourceLink(idx) {
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       await navigator.clipboard.writeText(clipboardText);
+      trackResourceEvent('resource_share', resource, { share_method: 'copy_link' });
       closeShareMenus();
       showToast(T[lang].linkCopied);
       return;
     }
 
+    trackResourceEvent('resource_share', resource, { share_method: 'copy_link' });
     window.prompt(T[lang].copyPrompt, clipboardText);
   } catch (error) {
     window.prompt(T[lang].copyPrompt, shareData.url);
@@ -1288,7 +1312,7 @@ function renderResourceCard(resource, i, query = '') {
   const trackName = getField(resource, 'name');
 
   return `
-    <div class="card" data-track-name="${escapeAttr(trackName)}" data-track-category="${escapeAttr(cat)}">
+    <div class="card" data-track-name="${escapeAttr(trackName)}" data-track-category="${escapeAttr(cat)}" data-track-key="${escapeAttr(getShareKey(resource))}"${isPrivateTrackResource(resource) ? ' data-track-private="1"' : ''}>
       <div class="card-header">
         <div class="card-icon icon-${escapeAttr(categoryClass)}">${getCategoryIcon(cat)}</div>
         <div class="card-title-block">
@@ -1374,6 +1398,10 @@ function renderSharePage() {
     </div>
     ${renderResourceCard(resource, 0)}
   `);
+  if (!sharedOpenTracked) {
+    sharedOpenTracked = true;
+    trackResourceEvent('shared_link_open', resource);
+  }
   return true;
 }
 

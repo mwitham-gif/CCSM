@@ -52,6 +52,7 @@ gtag('config', 'G-FT2K5G6SYR', {
   // Used when a link carries no listing name, so the event can still be
   // traced back to the page that sent it through link_url.
   var UNKNOWN = 'unknown';
+  var WITHHELD = '(withheld)';
 
   function getClickType(link) {
     if (link.classList.contains('btn-report')) return 'report';
@@ -76,11 +77,17 @@ gtag('config', 'G-FT2K5G6SYR', {
     // No name, no event: an unnameable click is dropped rather than recorded
     // as 'unknown', so every resource_click in GA4 points at a named source.
     if (!name) return null;
+    // Domestic violence listings (and any listing marked private by app.js)
+    // are counted under their category only: no name, key or link, since any
+    // of those would name the shelter or clinic.
+    var hidden = source && source.hasAttribute('data-track-private');
+    var key = (source && source.getAttribute('data-track-key')) || UNKNOWN;
     return {
-      resource_name: name,
+      resource_name: hidden ? WITHHELD : name,
+      resource_key: hidden ? WITHHELD : key,
       resource_category: category || UNKNOWN,
       click_type: getClickType(link),
-      link_url: link.href || link.getAttribute('href') || UNKNOWN
+      link_url: hidden ? WITHHELD : (link.href || link.getAttribute('href') || UNKNOWN)
     };
   }
 
@@ -93,8 +100,9 @@ gtag('config', 'G-FT2K5G6SYR', {
   }
 
   function trackResourceClick(link) {
-    // Every listing is counted in full, domestic violence listings included
-    // (an October 2026 decision: staff want to see which resources are used).
+    // Every listing is counted. Domestic violence listings are counted by
+    // category only (see getResourceParams), so nobody can tell from analytics
+    // which shelter or clinic a visitor looked at.
     var params = getResourceParams(link);
     if (!params) return;
     gtag('event', 'resource_click', params);
