@@ -370,8 +370,63 @@ function getBasePageUrl() {
   return window.location.origin + window.location.pathname;
 }
 
+// Short, readable share keys: "MODE – Senior & Disability Transportation"
+// becomes "mode-senior-disability". Built from the English name, so the link
+// is the same in both languages. If two listings would share a key, more
+// words are added until each is unique, then a number as a last resort.
+const SLUG_STOPWORDS = new Set(['a', 'an', 'and', 'at', 'for', 'in', 'of', 'on', 'or', 'the', 'to']);
+const SLUG_START_WORDS = 3;
+let slugCacheSource = null;
+let slugByResource = new Map();
+let resourceBySlug = new Map();
+
+function getSlugWords(resource) {
+  return getField(resource, 'name')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/&/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .split(' ')
+    .filter(Boolean);
+}
+
+function buildSlugs() {
+  if (slugCacheSource === resources) return;
+  slugCacheSource = resources;
+  slugByResource = new Map();
+  resourceBySlug = new Map();
+
+  const wordLists = resources.map(resource => {
+    const all = getSlugWords(resource);
+    const meaningful = all.filter(word => !SLUG_STOPWORDS.has(word));
+    return meaningful.length ? meaningful : all;
+  });
+
+  resources.forEach((resource, index) => {
+    const words = wordLists[index];
+    let count = Math.min(SLUG_START_WORDS, words.length);
+    let slug = words.slice(0, count).join('-');
+    while (resourceBySlug.has(slug) && count < words.length) {
+      count += 1;
+      slug = words.slice(0, count).join('-');
+    }
+    const base = slug || 'resource';
+    let candidate = base;
+    let number = 2;
+    while (resourceBySlug.has(candidate)) {
+      candidate = `${base}-${number}`;
+      number += 1;
+    }
+    slugByResource.set(resource, candidate);
+    resourceBySlug.set(candidate, resource);
+  });
+}
+
 function getShareKey(resource) {
-  return encodeURIComponent(getField(resource, 'name').trim());
+  buildSlugs();
+  return slugByResource.get(resource) || encodeURIComponent(getField(resource, 'name').trim());
 }
 
 function getSharePageUrl(resource) {
@@ -1018,7 +1073,12 @@ document.addEventListener('keydown', event => {
 
 function getShareModeResource() {
   if (!shareResourceKey) return null;
-  return resources.find(resource => getField(resource, 'name') === shareResourceKey) || null;
+  buildSlugs();
+  // Short keys are the normal link. The full-name form is kept so links
+  // already texted, printed or emailed keep working.
+  return resourceBySlug.get(shareResourceKey.toLowerCase())
+    || resources.find(resource => getField(resource, 'name') === shareResourceKey)
+    || null;
 }
 
 // Elements are addressed by id throughout. Guard every write so that markup
