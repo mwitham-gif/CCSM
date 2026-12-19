@@ -164,7 +164,11 @@ gtag('config', 'G-FT2K5G6SYR', {
       var term = input.value.trim();
       if (!term || term === lastSearchTerm) return;
       lastSearchTerm = term;
-      if (SENSITIVE_SEARCH.test(term) || PERSONAL_DETAILS.test(term)) term = '(withheld)';
+      // The concept list above can't know what the listings are called, so
+      // app.js also checks the term against private listing names. Searching
+      // a shelter by name shouldn't hand Google the name clicks withhold.
+      if (SENSITIVE_SEARCH.test(term) || PERSONAL_DETAILS.test(term)
+        || (typeof isPrivateSearchTerm === 'function' && isPrivateSearchTerm(term))) term = '(withheld)';
       // app.js records how many listings matched on #grid. A search that
       // found nothing points to a need the directory does not cover yet.
       var grid = document.getElementById('grid');
