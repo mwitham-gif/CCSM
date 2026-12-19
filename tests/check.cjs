@@ -399,6 +399,13 @@ async function browserChecks() {
     const viaAuto = await openWith('tests/fixtures/slugs.csv', '?share=mode-senior-disability');
     check('the automatic key from before still opens a listing that now has a sheet slug', (await viaAuto.page.locator('.share-hero').count()) === 1);
     await viaAuto.context.close();
+    const slugClick = await openWith('tests/fixtures/slugs.csv');
+    await slugClick.page.evaluate(() => document.querySelectorAll('.card a').forEach(link => link.addEventListener('click', event => event.preventDefault())));
+    await slugClick.page.locator('.card', { hasText: 'Senior & Disability' }).locator('.btn-web').click();
+    const slugEvents = await slugClick.page.evaluate(() => (window.dataLayer || []).map(entry => Array.from(entry)).filter(entry => entry[0] === 'event' && entry[1] === 'resource_click').map(entry => entry[2]));
+    check('a sheet slug is sent as resource_key, not the automatic key', slugEvents.length === 1 && slugEvents[0].resource_key === 'mode', JSON.stringify(slugEvents));
+    await slugClick.context.close();
+
   }
 
   // Resource tracking: every click and share carries the resource key, but
