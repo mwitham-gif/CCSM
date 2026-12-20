@@ -190,5 +190,67 @@
       "category": "art",
       "url": "https://santamonicahistory.org/exhibitions/exhibitions-current/herstory/"
     }
+  },
+  "2026-12-21": {
+    "westside_food_bank_directory": {
+      "category": "food",
+      "url": "https://www.wsfb.org/need-food-help/"
+    },
+    "carolers_santa_monica_place_dec21": {
+      "category": "music_culture",
+      "url": "https://www.smdp.com/santa-monica-place-hosts-holiday-events-through-christmas-eve/"
+    },
+    "wonderful_life_ruskin_dec21": {
+      "category": "music_culture",
+      "url": "https://patch.com/california/santamonica/calendar/event/20261221/60966fa2-ff03-4667-88d1-7f787c653f2e/a-wonderful-life"
+    },
+    "christmas_eve_at_grace_dec24": {
+      "category": "music_culture",
+      "url": "https://patch.com/california/santamonica/calendar/event/20261224/6e0addcd-c507-4eca-88ed-bcda83fe3f7b/christmas-eve-at-grace-o-holy-night"
+    },
+    "santa_photos_santa_monica_place": {
+      "category": "kids_family",
+      "url": "https://whereissanta.com/mall/0359"
+    },
+    "beach_belles_santa_monica_place": {
+      "category": "kids_family",
+      "url": "https://www.eventbrite.com/e/2004610033573"
+    },
+    "vfc_insurance_walkins_dec22": {
+      "category": "health_wellness",
+      "url": "https://venicefamilyclinic.org/community-event/health-insurance-enrollment-inscripcion-al-seguro-medico-5/2026-12-22/"
+    },
+    "dzogchen_meditation_dec22": {
+      "category": "health_wellness",
+      "url": "https://18thstreet.org/event/dzogchen-la-meditation-5-3/"
+    },
+    "venice_pier_beach_walk_dec23": {
+      "category": "health_wellness",
+      "url": "https://www.meetup.com/los-angeles-hiking-group/events/317878096/"
+    },
+    "womens_circle_online_dec21": {
+      "category": "adults_meetups",
+      "url": "https://www.meetup.com/eternal-sisters/events/316576262/"
+    },
+    "jazz_a_go_go_loulou_dec23": {
+      "category": "adults_meetups",
+      "url": "https://patch.com/california/santamonica/calendar/event/20261223/1cf539c1-9f41-4b9d-95b6-86c28b21190c/jazz-a-go-go-at-loulou-santa-monica"
+    },
+    "shotgun_house_tours_dec26": {
+      "category": "adults_meetups",
+      "url": "https://smconservancy.org/event/free-in-person-shotgun-house-tours-12/"
+    },
+    "holiday_sale_bergamot_dec31": {
+      "category": "art",
+      "url": "https://bergamotstation.com/exhibitions/2026/holidaysale"
+    },
+    "doisneau_human_pace_fetterman": {
+      "category": "art",
+      "url": "https://www.peterfetterman.com/exhibitions/51-a-human-pace-robert-doisneau/works/"
+    },
+    "city_gallery_held_in_trust": {
+      "category": "art",
+      "url": "https://www.santamonica.gov/events/4v0naphs6kscmrssg0n2ejrsce/202612051100"
+    }
   }
 }
