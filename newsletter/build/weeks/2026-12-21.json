@@ -110,6 +110,24 @@
           "url": "https://www.meetup.com/eternal-sisters/events/316576262/"
         },
         {
+          "slug": "monday_night_chess_dec21",
+          "pill": "MON",
+          "title": "Monday Night Chess",
+          "meta": "Mon, Dec 21 &middot; 6&ndash;9 PM &middot; Santa Monica Brew Works, 1920 Colorado Ave, Suite C",
+          "desc": "Casual, friendly chess with no clocks and no pressure. Bring your own set if you have one, or borrow a loaner board.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.meetup.com/monday-night-chess/events/317857031/"
+        },
+        {
+          "slug": "farm_open_hours_dec22",
+          "pill": "TUE",
+          "title": "Open Hours at the 19th St Community Farm",
+          "meta": "Tue, Dec 22 &middot; 9 AM&ndash;12 PM &middot; 2018 19th St, Pico Neighborhood",
+          "desc": "Drop by to see what is growing, meet neighbors who volunteer and find out how to get involved. Open hours repeat Sunday, Dec 27, 9 AM&ndash;12 PM.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.meetup.com/19th-st-community-farm-santa-monica/events/317472939/"
+        },
+        {
           "slug": "shotgun_house_tours_dec26",
           "pill": "SAT",
           "title": "Free Shotgun House Tours",
@@ -117,6 +135,15 @@
           "desc": "Drop in, no reservation needed, to explore the last intact Shotgun House in Santa Monica, built in 1897. Tours run again Sunday, Dec 27, same time.",
           "link": "Event details &rsaquo;",
           "url": "https://smconservancy.org/event/free-in-person-shotgun-house-tours-12/"
+        },
+        {
+          "slug": "santa_monica_go_club_dec27",
+          "pill": "SUN",
+          "title": "Santa Monica Go Club",
+          "meta": "Sun, Dec 27 &middot; 12:15&ndash;5 PM &middot; Unurban Coffee House, 3301 W Pico Blvd",
+          "desc": "Players of every level are welcome, including first timers who want to learn the classic board game Go. Drop in any time during the afternoon.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.meetup.com/socal-go-clubs/events/317740588/"
         }
       ]
     },
