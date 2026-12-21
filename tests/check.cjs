@@ -346,19 +346,16 @@ async function browserChecks() {
       await new Promise(resolve => setTimeout(resolve, 25));
     }
   }
-  // The recorded newsletter_click parameters, the item event's parameters,
-  // and where the pagehide flush fell in the order of events.
+  // The recorded newsletter_click parameters and where the pagehide flush
+  // fell in the order of events.
   const nlClickParams = ({ events }) => waitForEvents(events, list => {
     const found = list.filter(entry => entry.name === 'newsletter_click').pop();
     if (!found) return false;
-    const named = list.filter(entry => entry.name === found.params.item).pop();
-    if (!named) return false;
     const names = list.map(entry => entry.name);
     // The pagehide report can reach the runner a moment after the events.
     if (names.indexOf('__pagehide') === -1) return false;
     return {
       params: found.params,
-      itemEvent: named.params,
       resourceClicks: list.filter(entry => entry.name === 'resource_click').length,
       order: names
     };
@@ -720,15 +717,12 @@ async function browserChecks() {
       click && click.params.campaign === '2026-12-14' && click.params.category === 'food' &&
       click.params.item === 'westside_food_bank' && click.params.link_url === 'https://www.wsfb.org',
       JSON.stringify(click && click.params));
-    check('a newsletter click also sends an event named after the item, with the same parameters',
-      click && click.itemEvent && click.itemEvent.campaign === '2026-12-14' && click.itemEvent.category === 'food' &&
-      click.itemEvent.item === 'westside_food_bank' && click.itemEvent.link_url === 'https://www.wsfb.org' &&
-      click.itemEvent.transport_type === 'beacon' && typeof click.itemEvent.event_callback === 'undefined',
-      JSON.stringify(click && click.itemEvent));
-    check('a click flushes held analytics events with a pagehide after both events, before the redirect',
-      click && click.order.join(',') === 'newsletter_click,westside_food_bank,__pagehide', click ? click.order.join(',') : 'no event');
+    check('a newsletter click sends no second event named after the item',
+      click && click.order.filter(name => name !== '__pagehide').join(',') === 'newsletter_click', click ? click.order.join(',') : 'no event');
+    check('a click flushes held analytics events with a pagehide after the click event, before the redirect',
+      click && click.order.join(',') === 'newsletter_click,__pagehide', click ? click.order.join(',') : 'no event');
     check('a newsletter click does not wait for event_callback',
-      click && click.params.event_callback === undefined && click.itemEvent.event_callback === undefined, JSON.stringify(click && click.params));
+      click && click.params.event_callback === undefined, JSON.stringify(click && click.params));
     check('a newsletter click is not also counted as a resource_click',
       click && click.resourceClicks === 0, click ? String(click.resourceClicks) : 'no event');
     await happy.page.waitForURL(/wsfb\.org/, { timeout: 5000 });
