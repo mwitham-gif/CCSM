@@ -1,0 +1,158 @@
+{
+  "campaign": "2026-12-21",
+  "date_range": "Dec 21 &ndash; 27, 2026",
+  "intro": "It is Christmas week in Santa Monica, with carolers and dance shows at Santa Monica Place on Monday, a cozy night of live jazz on Wednesday and free Shotgun House tours on Saturday.",
+  "signoff": "We hope this week brings you rest, good company and a warm holiday close to home.",
+  "sections": [
+    {
+      "name": "Free Food This Week",
+      "category": "food",
+      "food_note": true,
+      "items": [
+        {
+          "slug": "westside_food_bank_directory",
+          "pill": "ALL WEEK",
+          "title": "Find Free Food Near You: Westside Food Bank Directory",
+          "meta": "All week &middot; Westside Food Bank &middot; Sites across the Westside",
+          "desc": "Find pantries and meal programs near you, with days and hours for each site.",
+          "link": "See all food resources",
+          "url": "https://www.wsfb.org/need-food-help/"
+        }
+      ]
+    },
+    {
+      "name": "Music & Culture",
+      "category": "music_culture",
+      "food_note": false,
+      "items": [
+        {
+          "slug": "sounds_of_santa_monica_dec21",
+          "pill": "MON",
+          "title": "Sounds of Santa Monica: Holiday Edition",
+          "meta": "Mon, Dec 21 &middot; 12&ndash;3 PM &middot; Santa Monica Place, 395 Santa Monica Place &middot; {FREE}",
+          "desc": "Local musicians and DJs play holiday inspired sets around the center on the last day of this series.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.smdp.com/santa-monica-place-hosts-holiday-events-through-christmas-eve/"
+        },
+        {
+          "slug": "carolers_santa_monica_place_dec21",
+          "pill": "MON",
+          "title": "Strolling Carolers at Santa Monica Place",
+          "meta": "Mon, Dec 21 &middot; 3&ndash;5:30 PM &middot; Santa Monica Place, 395 Santa Monica Place &middot; {FREE}",
+          "desc": "Classic holiday songs drift through the center as carolers stroll by, a cheerful stop after your errands.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.smdp.com/santa-monica-place-hosts-holiday-events-through-christmas-eve/"
+        },
+        {
+          "slug": "wonderful_life_ruskin_dec21",
+          "pill": "MON",
+          "title": "A Wonderful Life at Ruskin Group Theatre",
+          "meta": "Mon, Dec 21 &middot; 8 PM &middot; Ruskin Group Theatre, 2800 Airport Ave &middot; $35, seniors and students $30",
+          "desc": "One actor brings the whole town of Bedford Falls to life in this warm solo show inspired by the holiday classic. Also Dec 22 and 23 at 8 PM.",
+          "link": "Event details &rsaquo;",
+          "url": "https://patch.com/california/santamonica/calendar/event/20261221/60966fa2-ff03-4667-88d1-7f787c653f2e/a-wonderful-life"
+        },
+        {
+          "slug": "jazz_a_go_go_loulou_music_dec23",
+          "pill": "WED",
+          "title": "Jazz A Go Go at LouLou",
+          "meta": "Wed, Dec 23 &middot; 7 PM until late &middot; LouLou Santa Monica, 395 Santa Monica Place &middot; Cost not listed, see link",
+          "desc": "Live jazz every Wednesday evening at the rooftop restaurant, a lively way to spend a holiday week night.",
+          "link": "Event details &rsaquo;",
+          "url": "https://patch.com/california/santamonica/calendar/event/20261223/1cf539c1-9f41-4b9d-95b6-86c28b21190c/jazz-a-go-go-at-loulou-santa-monica"
+        }
+      ]
+    },
+    {
+      "name": "Kids & Families",
+      "category": "kids_family",
+      "food_note": false,
+      "items": [
+        {
+          "slug": "beach_belles_santa_monica_place",
+          "pill": "MON",
+          "title": "Santa Monica Beach Belles Holiday Dance Shows",
+          "meta": "Mon&ndash;Wed, Dec 21&ndash;23 &middot; Shows at 3, 4, 5 and 6 PM &middot; Santa Monica Place, 395 Santa Monica Place &middot; {FREE}",
+          "desc": "High kicking holiday dance routines for all ages. Photos with Santa are also offered at Center Plaza through Dec 24.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.eventbrite.com/e/2004610033573"
+        }
+      ]
+    },
+    {
+      "name": "Health & Wellness",
+      "category": "health_wellness",
+      "food_note": false,
+      "items": [
+        {
+          "slug": "vfc_insurance_walkins_dec22",
+          "pill": "TUE",
+          "title": "Health Insurance Enrollment Walk-ins",
+          "meta": "Tue, Dec 22 &middot; 3&ndash;6 PM &middot; Simms/Mann Health &amp; Wellness Center, 2509 Pico Blvd",
+          "desc": "Venice Family Clinic specialists help with health insurance on a walk-in basis. Bring ID, proof of income and address, and a case number if you have one.",
+          "link": "Event details &rsaquo;",
+          "url": "https://venicefamilyclinic.org/community-event/health-insurance-enrollment-inscripcion-al-seguro-medico-5/2026-12-22/"
+        }
+      ]
+    },
+    {
+      "name": "Adults & Meet-ups",
+      "category": "adults_meetups",
+      "food_note": false,
+      "items": [
+        {
+          "slug": "womens_circle_online_dec21",
+          "pill": "MON",
+          "title": "Weekly Women&rsquo;s Circle",
+          "meta": "Mon, Dec 21 &middot; 5&ndash;6:30 PM &middot; Online",
+          "desc": "A friendly online circle for women who want real connection and a space to share stories. Meets weekly, including Dec 28.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.meetup.com/eternal-sisters/events/316576262/"
+        },
+        {
+          "slug": "shotgun_house_tours_dec26",
+          "pill": "SAT",
+          "title": "Free Shotgun House Tours",
+          "meta": "Sat, Dec 26 &middot; 12&ndash;2 PM &middot; 2520 Second St &middot; {FREE}",
+          "desc": "Drop in, no reservation needed, to explore the last intact Shotgun House in Santa Monica, built in 1897. Tours run again Sunday, Dec 27, same time.",
+          "link": "Event details &rsaquo;",
+          "url": "https://smconservancy.org/event/free-in-person-shotgun-house-tours-12/"
+        }
+      ]
+    },
+    {
+      "name": "Art",
+      "category": "art",
+      "food_note": false,
+      "items": [
+        {
+          "slug": "holiday_sale_bergamot_dec31",
+          "pill": "THRU DEC 31",
+          "title": "Holiday Sale at Bergamot Station",
+          "meta": "Through Thu, Dec 31 &middot; Galleries generally open Tue&ndash;Sat 11 AM&ndash;5 PM &middot; Suite A5, 2525 Michigan Ave",
+          "desc": "Modern and contemporary paintings, photographs and prints on view, with artists like David Hockney and Sebasti&atilde;o Salgado. Free parking at Bergamot.",
+          "link": "Event details &rsaquo;",
+          "url": "https://bergamotstation.com/exhibitions/2026/holidaysale"
+        },
+        {
+          "slug": "doisneau_human_pace_fetterman",
+          "pill": "THRU JAN 9",
+          "title": "&ldquo;A Human Pace&rdquo; at Peter Fetterman Gallery",
+          "meta": "Through Sat, Jan 9 &middot; Tue&ndash;Sat 11 AM&ndash;5 PM &middot; Bergamot Station, 2525 Michigan Ave, Suite A1",
+          "desc": "Photographs by Robert Doisneau, who found poetry in everyday Paris street life, shown with work by Paolo Ventura.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.peterfetterman.com/exhibitions/51-a-human-pace-robert-doisneau/works/"
+        },
+        {
+          "slug": "city_gallery_held_in_trust",
+          "pill": "THRU MAR 20",
+          "title": "&ldquo;Held in Trust&rdquo; at City Gallery",
+          "meta": "Through Sat, Mar 20 &middot; Wed&ndash;Sat 11 AM&ndash;5 PM, except city holidays &middot; Bergamot Station, 2525 Michigan Ave",
+          "desc": "Work by 16 Southern California artists from the City of Santa Monica&rsquo;s Art Bank collection, together for the first time.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.santamonica.gov/events/4v0naphs6kscmrssg0n2ejrsce/202612051100"
+        }
+      ]
+    }
+  ]
+}
