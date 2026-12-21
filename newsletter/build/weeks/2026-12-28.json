@@ -1,0 +1,176 @@
+{
+  "campaign": "2026-12-28",
+  "date_range": "Dec 28 &ndash; Jan 3, 2027",
+  "intro": "It is New Year&rsquo;s week in Santa Monica, with live jazz on Wednesday, a countdown at the Swiss Winter Village on the Pier on Thursday and a Marx Brothers double feature on New Year&rsquo;s Day.",
+  "signoff": "Wishing you and your family a happy, healthy and peaceful New Year.",
+  "sections": [
+    {
+      "name": "Free Food This Week",
+      "category": "food",
+      "food_note": true,
+      "items": [
+        {
+          "slug": "westside_food_bank_directory",
+          "pill": "ALL WEEK",
+          "title": "Find Free Food Near You: Westside Food Bank Directory",
+          "meta": "All week &middot; Westside Food Bank &middot; Sites across the Westside",
+          "desc": "Find pantries and meal programs near you, with days and hours for each site.",
+          "link": "See all food resources",
+          "url": "https://www.wsfb.org/need-food-help/"
+        }
+      ]
+    },
+    {
+      "name": "Music & Culture",
+      "category": "music_culture",
+      "food_note": false,
+      "items": [
+        {
+          "slug": "jazz_a_go_go_loulou_dec30",
+          "pill": "WED",
+          "title": "Jazz A Go Go at LouLou",
+          "meta": "Wed, Dec 30 &middot; 7 PM until late &middot; LouLou Santa Monica, 395 Santa Monica Place &middot; Cost not listed, see link",
+          "desc": "Live jazz every Wednesday evening at the rooftop restaurant, a cozy way to enjoy the quiet days before New Year&rsquo;s Eve.",
+          "link": "Event details &rsaquo;",
+          "url": "https://patch.com/california/santamonica/calendar/event/20261230/10fb8bee-5eb0-4d07-91c5-22e34288a093/jazz-a-go-go-at-loulou-santa-monica"
+        },
+        {
+          "slug": "aero_marx_brothers_jan1",
+          "pill": "FRI",
+          "title": "New Year&rsquo;s Day Marx Brothers Double Feature",
+          "meta": "Fri, Jan 1 &middot; 2&ndash;about 5:30 PM &middot; Aero Theatre, 1328 Montana Ave &middot; $17 general, $12 members",
+          "desc": "A New Year&rsquo;s Day tradition at the Aero: <em>Horse Feathers</em> and <em>A Night in Casablanca</em>, with an introduction by Groucho Marx&rsquo;s grandson, Andy Marx.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.americancinematheque.com/now-showing/horse-feathers-a-day-at-the-races-01-01-2027/"
+        }
+      ]
+    },
+    {
+      "name": "Kids & Families",
+      "category": "kids_family",
+      "food_note": false,
+      "items": [
+        {
+          "slug": "swiss_winter_village_nye",
+          "pill": "THU",
+          "title": "Swiss Winter Village on New Year&rsquo;s Eve",
+          "meta": "Thu, Dec 31 &middot; 11 AM&ndash;1 AM &middot; Event Deck, 200 Santa Monica Pier &middot; Tickets required, see link",
+          "desc": "Ring in the New Year at the oceanfront holiday market with more than 60 chalets, an ice rink and festive activities for all ages. Open through Sun, Jan 3.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.santamonica.gov/events/4wx2fvcbp85r6xfewhcdhex9ca/202611181100"
+        },
+        {
+          "slug": "frost_on_fifth_new_year",
+          "pill": "THRU JAN 18",
+          "title": "Skate into the New Year at Frost on Fifth",
+          "meta": "Through Mon, Jan 18 &middot; Mon&ndash;Fri 3&ndash;10 PM, weekends and holidays 12&ndash;10 PM &middot; 1324 5th St, Downtown Santa Monica &middot; $22 skate rental and admission",
+          "desc": "A classic Santa Monica holiday tradition for the whole family, a few blocks from the beach.",
+          "link": "Event details &rsaquo;",
+          "url": "https://frostonfifth.com/"
+        }
+      ]
+    },
+    {
+      "name": "Health & Wellness",
+      "category": "health_wellness",
+      "food_note": false,
+      "items": [
+        {
+          "slug": "vfc_insurance_walkins_dec29",
+          "pill": "TUE",
+          "title": "Health Insurance Enrollment Walk-ins",
+          "meta": "Tue, Dec 29 &middot; 3&ndash;6 PM &middot; Simms/Mann Health &amp; Wellness Center, 2509 Pico Blvd",
+          "desc": "Venice Family Clinic specialists help with health insurance on a walk-in basis. Bring ID, proof of income and address, and a case number if you have one.",
+          "link": "Event details &rsaquo;",
+          "url": "https://venicefamilyclinic.org/community-event/health-insurance-enrollment-inscripcion-al-seguro-medico-5/2026-12-29/"
+        },
+        {
+          "slug": "qigong_goose_egg_park_jan2",
+          "pill": "SAT",
+          "title": "Qigong and Tai Chi at Goose Egg Park",
+          "meta": "Sat, Jan 2 &middot; 9:30 AM&ndash;12:30 PM &middot; Goose Egg Park, Palisades Ave at 7th St &middot; {FREE}",
+          "desc": "A gentle outdoor class to start the New Year with movement and calm. Meets every Saturday.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.meetup.com/joelopeztaichi/events/317812489/"
+        }
+      ]
+    },
+    {
+      "name": "Adults & Meet-ups",
+      "category": "adults_meetups",
+      "food_note": false,
+      "items": [
+        {
+          "slug": "farm_open_hours_dec29",
+          "pill": "TUE",
+          "title": "Open Hours at the 19th St Community Farm",
+          "meta": "Tue, Dec 29 &middot; 9 AM&ndash;12 PM &middot; 2018 19th St, Pico Neighborhood",
+          "desc": "Drop by to see what is growing, meet neighbors who volunteer and find out how to get involved. Open hours repeat Friday, Jan 1, 3&ndash;5 PM.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.meetup.com/19th-st-community-farm-santa-monica/events/317472940/"
+        },
+        {
+          "slug": "downtown_farmers_market_dec30",
+          "pill": "WED",
+          "title": "Downtown Santa Monica Farmers Market",
+          "meta": "Wed, Dec 30 &middot; 8 AM&ndash;1 PM &middot; 155&ndash;199 Arizona Ave",
+          "desc": "The largest of Santa Monica&rsquo;s farmers markets, with more than 60 farm stands. CalFresh EBT and WIC are accepted. The market may close for some holidays.",
+          "link": "Event details &rsaquo;",
+          "url": "https://downtownsm.com/events-calendar/8948/downtown-farmers-market--wednesdays"
+        },
+        {
+          "slug": "free_nye_bash_solidarity",
+          "pill": "THU",
+          "title": "Free New Year&rsquo;s Eve Bash",
+          "meta": "Thu, Dec 31 &middot; 9 PM&ndash;1:30 AM &middot; Solidarity, 1414 Lincoln Blvd &middot; 21 and over &middot; {FREE}",
+          "desc": "A Meetup group party with DJs, dancing and a midnight countdown. Upscale attire is required, and food and drinks are sold separately.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.meetup.com/losangelesfreeconcerts/events/317827477/"
+        },
+        {
+          "slug": "beach_flag_football_jan2",
+          "pill": "SAT",
+          "title": "Free Beach Flag Football",
+          "meta": "Sat, Jan 2 &middot; 11 AM&ndash;2 PM &middot; Santa Monica Beach, Lifeguard Station 29, 100 Ocean Front Walk &middot; {FREE}",
+          "desc": "A friendly no contact pickup game on the sand with two free games guaranteed. Field setup starts at 11 and games begin at 11:30.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.meetup.com/santa-monica-co-ed-beach-flag-football/events/317424533/"
+        },
+        {
+          "slug": "board_games_brews_jan2",
+          "pill": "SAT",
+          "title": "Board Games and Brews",
+          "meta": "Sat, Jan 2 &middot; 12&ndash;5 PM &middot; Santa Monica Brew Works, 1920 Colorado Ave, Suite C",
+          "desc": "A relaxed afternoon of Catan, party games and strategy games with new people. Food and drinks are sold separately.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.meetup.com/board-game-and-brews-meetup/events/317894690/"
+        }
+      ]
+    },
+    {
+      "name": "Art",
+      "category": "art",
+      "food_note": false,
+      "items": [
+        {
+          "slug": "ginder_treasures_nabe_krull",
+          "pill": "THRU JAN 9",
+          "title": "&ldquo;The Treasures of the Nabe&rdquo; at Craig Krull Gallery",
+          "meta": "Through Sat, Jan 9 &middot; Tue&ndash;Fri 10 AM&ndash;5:30 PM, Sat 11 AM&ndash;5:30 PM &middot; Bergamot Station, 2525 Michigan Ave, Building B3",
+          "desc": "Robert Ginder paints Los Angeles&rsquo; modest bungalows and tall palms on gold leaf panels, honoring the hope behind affordable homes. Call (310) 828-6410 to confirm holiday hours.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.craigkrullgallery.com/robert-ginder-the-treasures-of-the-nabe"
+        },
+        {
+          "slug": "loria_ojala_krull",
+          "pill": "THRU JAN 9",
+          "title": "&ldquo;Ojal&aacute;&rdquo; by Isaac Lor&iacute;a at Craig Krull Gallery",
+          "meta": "Through Sat, Jan 9 &middot; Tue&ndash;Fri 10 AM&ndash;5:30 PM, Sat 11 AM&ndash;5:30 PM &middot; Bergamot Station, 2525 Michigan Ave, Building B3",
+          "desc": "Dreamy landscapes and oceanscapes painted by a self taught artist on his family farm in Costa Rica. Call (310) 828-6410 to confirm holiday hours.",
+          "link": "Event details &rsaquo;",
+          "url": "https://www.craigkrullgallery.com/isaac-loria-ojala"
+        }
+      ]
+    }
+  ]
+}

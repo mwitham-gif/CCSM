@@ -280,5 +280,63 @@
       "category": "kids_family",
       "url": "https://frostonfifth.com/"
     }
+  },
+  "2026-12-28": {
+    "westside_food_bank_directory": {
+      "category": "food",
+      "url": "https://www.wsfb.org/need-food-help/"
+    },
+    "jazz_a_go_go_loulou_dec30": {
+      "category": "music_culture",
+      "url": "https://patch.com/california/santamonica/calendar/event/20261230/10fb8bee-5eb0-4d07-91c5-22e34288a093/jazz-a-go-go-at-loulou-santa-monica"
+    },
+    "aero_marx_brothers_jan1": {
+      "category": "music_culture",
+      "url": "https://www.americancinematheque.com/now-showing/horse-feathers-a-day-at-the-races-01-01-2027/"
+    },
+    "swiss_winter_village_nye": {
+      "category": "kids_family",
+      "url": "https://www.santamonica.gov/events/4wx2fvcbp85r6xfewhcdhex9ca/202611181100"
+    },
+    "frost_on_fifth_new_year": {
+      "category": "kids_family",
+      "url": "https://frostonfifth.com/"
+    },
+    "vfc_insurance_walkins_dec29": {
+      "category": "health_wellness",
+      "url": "https://venicefamilyclinic.org/community-event/health-insurance-enrollment-inscripcion-al-seguro-medico-5/2026-12-29/"
+    },
+    "qigong_goose_egg_park_jan2": {
+      "category": "health_wellness",
+      "url": "https://www.meetup.com/joelopeztaichi/events/317812489/"
+    },
+    "farm_open_hours_dec29": {
+      "category": "adults_meetups",
+      "url": "https://www.meetup.com/19th-st-community-farm-santa-monica/events/317472940/"
+    },
+    "downtown_farmers_market_dec30": {
+      "category": "adults_meetups",
+      "url": "https://downtownsm.com/events-calendar/8948/downtown-farmers-market--wednesdays"
+    },
+    "free_nye_bash_solidarity": {
+      "category": "adults_meetups",
+      "url": "https://www.meetup.com/losangelesfreeconcerts/events/317827477/"
+    },
+    "beach_flag_football_jan2": {
+      "category": "adults_meetups",
+      "url": "https://www.meetup.com/santa-monica-co-ed-beach-flag-football/events/317424533/"
+    },
+    "board_games_brews_jan2": {
+      "category": "adults_meetups",
+      "url": "https://www.meetup.com/board-game-and-brews-meetup/events/317894690/"
+    },
+    "ginder_treasures_nabe_krull": {
+      "category": "art",
+      "url": "https://www.craigkrullgallery.com/robert-ginder-the-treasures-of-the-nabe"
+    },
+    "loria_ojala_krull": {
+      "category": "art",
+      "url": "https://www.craigkrullgallery.com/isaac-loria-ojala"
+    }
   }
 }
