@@ -12,24 +12,24 @@
 // visitor is then sent on to the destination with location.replace, so the
 // redirect page does not stay in the browser's Back history.
 //
-// The event is sent with transport_type 'beacon' so it survives the
-// navigation, and the redirect waits for gtag's event_callback. A 500 ms
-// timer is the fallback for when analytics is blocked or never answers:
-// the resident is never stuck here. If analytics is blocked outright, the
-// redirect happens immediately — the directory still works, the click is
-// simply not counted.
+// gtag.js sends only its first request right away and holds every later
+// event for about five seconds. A click event queued here would still be
+// waiting when the page leaves, and the event_callback does not mean it was
+// sent. So after both events are queued, a synthetic pagehide event makes
+// gtag send them at once, in one keepalive request that survives the
+// navigation, and the redirect follows with no added wait (measured at
+// about 1 ms). If analytics is blocked the click is simply not counted and
+// the redirect still happens immediately: the directory still works.
 //
 // A second event is sent alongside it, named after the item slug (for
 // example make_move_sing), with the same parameters, so each item shows up
 // as its own row in GA4's Events report without building an exploration.
 // GA4 event names allow only letters, digits and underscores, must start
 // with a letter and are at most 40 characters, so the slug is adapted to
-// fit (see itemEventName). This event carries no event_callback: only
-// newsletter_click decides when the redirect happens.
+// fit (see itemEventName). Neither event carries an event_callback: the
+// redirect does not wait for analytics.
 (function () {
   'use strict';
-
-  var REDIRECT_TIMEOUT_MS = 500;
 
   var statusEl = document.getElementById('nl-status');
   var continueEl = document.getElementById('nl-continue');
@@ -105,8 +105,7 @@
         category: category,
         item: item,
         link_url: destination,
-        transport_type: 'beacon',
-        event_callback: function () { redirectTo(destination); }
+        transport_type: 'beacon'
       });
     } catch (error) {
       redirectTo(destination);
@@ -123,11 +122,17 @@
           transport_type: 'beacon'
         });
       } catch (error) {
-        // The per-item event is extra. newsletter_click is already sent
-        // and the redirect is already scheduled, so carry on.
+        // The per-item event is extra. newsletter_click is already queued,
+        // so carry on.
       }
     }
-    window.setTimeout(function () { redirectTo(destination); }, REDIRECT_TIMEOUT_MS);
+    // Send everything gtag is holding now, then leave.
+    try {
+      window.dispatchEvent(new Event('pagehide'));
+    } catch (error) {
+      // Nothing to flush with. The redirect below still happens.
+    }
+    redirectTo(destination);
   }
 
   function fail(message) {
