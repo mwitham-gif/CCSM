@@ -145,8 +145,16 @@ function staticChecks() {
   const categories = categoriesMatch ? [...categoriesMatch[1].matchAll(/'([a-z_]+)'/g)].map(m => m[1]) : [];
   check('the newsletter category list is the seven agreed categories',
     JSON.stringify(categories) === JSON.stringify(['food', 'music_culture', 'kids_family', 'health_wellness', 'adults_meetups', 'art', 'resident_resources']), categories.join(', '));
+  // The category was discontinued. A farmers market event can still be
+  // listed, filed under one of the seven categories, so only the category of
+  // each links.json entry is checked here, not every word in the file.
+  const filedCategories = [];
+  Object.values(JSON.parse(read('newsletter/links.json'))).forEach(items => {
+    Object.values(items || {}).forEach(entry => filedCategories.push(entry && entry.category));
+  });
   check('Farmers Markets is not a newsletter category',
-    categories.indexOf('farmers_markets') === -1 && !/farmers/i.test(read('newsletter/links.json')));
+    categories.indexOf('farmers_markets') === -1 && !filedCategories.some(category => /farmers/i.test(String(category))),
+    filedCategories.filter(category => /farmers/i.test(String(category))).join(', '));
 
   // links.json is the only source of destinations, so it is validated as
   // data: every campaign and item is a slug, every category is on the list,
