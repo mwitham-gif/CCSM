@@ -271,6 +271,14 @@
     "santa_monica_go_club_dec27": {
       "category": "adults_meetups",
       "url": "https://www.meetup.com/socal-go-clubs/events/317740588/"
+    },
+    "swiss_winter_village_pier": {
+      "category": "kids_family",
+      "url": "https://www.santamonica.gov/events/4wx2fvcbp85r6xfewhcdhex9ca/202611181100"
+    },
+    "frost_on_fifth_ice_rink": {
+      "category": "kids_family",
+      "url": "https://frostonfifth.com/"
     }
   }
 }
