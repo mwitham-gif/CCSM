@@ -346,6 +346,8 @@ async function browserChecks() {
     const named = list.filter(entry => entry.name === found.params.item).pop();
     if (!named) return false;
     const names = list.map(entry => entry.name);
+    // The pagehide report can reach the runner a moment after the events.
+    if (names.indexOf('__pagehide') === -1) return false;
     return {
       params: found.params,
       itemEvent: named.params,
