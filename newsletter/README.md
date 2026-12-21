@@ -22,11 +22,14 @@ https://mwitham-gif.github.io/CCSM/newsletter/
    `links.json` under that campaign with the same category.
 3. If any check fails, the page shows an error and redirects nowhere.
 4. If the checks pass, it sends a `newsletter_click` event to GA4
-   (campaign, category, item, link_url) using `transport_type: 'beacon'`
-   and waits for gtag's confirmation, with a 500 ms fallback so a
-   resident is never stuck here. Then it sends the browser on to the
+   (campaign, category, item, link_url) using `transport_type: 'beacon'`.
+   gtag.js holds every event after its first request for about five
+   seconds, so the page then dispatches a `pagehide` event, which makes
+   gtag send the held events right away in one request that survives the
+   navigation. It does not wait for gtag's callback, which fires before the
+   click events are actually sent. Then it sends the browser on to the
    destination with `location.replace`, so the redirect page does not stay
-   in the Back history.
+   in the Back history. The added delay is about 1 ms.
 5. Alongside `newsletter_click` it sends a second event named after the
    item slug (for example `make_move_sing`) with the same parameters, so
    each item gets its own row in the Events report. GA4 event names allow

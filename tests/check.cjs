@@ -251,27 +251,53 @@ async function browserChecks() {
     return { context, page, problems };
   }
 
-  // A stand-in for gtag.js: drains whatever analytics.js queued, records
-  // every event on window.__nlEvents, and answers event_callback after a
-  // short delay, the way the real loader does. The 200 ms delay leaves a
-  // window for a test to read the recorded event before the redirect
-  // happens; the redirect page's own 500 ms timer is the fallback when
-  // this never answers (see the 'empty' mode).
+  // A stand-in for gtag.js: drains whatever analytics.js queued and
+  // records every event. The redirect page now leaves immediately after a
+  // click (it flushes gtag with a synthetic pagehide and does not wait for
+  // event_callback), so events are also reported to the test runner through
+  // window.__nlSink (see newNewsletterPage), which survives the navigation.
+  // The pagehide that the page dispatches is reported as '__pagehide', so a
+  // test can check it comes after both events and before the redirect.
   const GTAG_STUB = `(function () {
     var queue = window.dataLayer || [];
     window.__nlEvents = [];
+    function sink(name, params) {
+      var plain = {};
+      Object.keys(params || {}).forEach(function (key) {
+        if (typeof params[key] !== 'function') plain[key] = params[key];
+        else plain[key] = '[function]';
+      });
+      if (typeof window.__nlSink === 'function') window.__nlSink(name, plain);
+    }
     function handle(entry) {
       var args = Array.prototype.slice.call(entry);
       if (args[0] === 'event') {
         window.__nlEvents.push({ name: args[1], params: args[2] || {} });
-        if (args[2] && typeof args[2].event_callback === 'function') {
-          setTimeout(args[2].event_callback, 200);
-        }
+        sink(args[1], args[2]);
       }
     }
+    window.addEventListener('pagehide', function () { sink('__pagehide', {}); });
     for (var i = 0; i < queue.length; i++) handle(queue[i]);
     window.dataLayer = {
       push: function (entry) { handle(entry); return 1; }
+    };
+  })();`;
+
+  // For the 'empty' mode, where the analytics loader never answers: only
+  // what analytics.js queues on dataLayer can be seen, so hook that.
+  const QUEUE_HOOK = `(function () {
+    window.dataLayer = [];
+    var push = window.dataLayer.push.bind(window.dataLayer);
+    window.dataLayer.push = function (entry) {
+      var args = Array.prototype.slice.call(entry);
+      if (args[0] === 'event' && typeof window.__nlSink === 'function') {
+        var plain = {};
+        Object.keys(args[2] || {}).forEach(function (key) {
+          plain[key] = typeof args[2][key] === 'function' ? '[function]' : args[2][key];
+        });
+        window.__nlSink(args[1], plain);
+      }
+      return push(entry);
     };
   })();`;
 
@@ -281,6 +307,9 @@ async function browserChecks() {
   // destination page instead of the redirect page.
   async function newNewsletterPage(gtagMode = 'callback') {
     const context = await browser.newContext({ serviceWorkers: 'block' });
+    const events = [];
+    await context.exposeFunction('__nlSink', (name, params) => { events.push({ name, params }); });
+    if (gtagMode !== 'callback') await context.addInitScript(QUEUE_HOOK);
     await context.route(/googletagmanager\.com/, route => route.fulfill({
       body: gtagMode === 'callback' ? GTAG_STUB : '',
       contentType: 'text/javascript'
@@ -294,30 +323,42 @@ async function browserChecks() {
       if (message.type() === 'error' || /Content Security Policy/i.test(message.text())) problems.push(message.text());
     });
     page.on('dialog', dialog => { problems.push(`dialog opened: ${dialog.message()}`); dialog.dismiss(); });
-    return { context, page, problems };
+    return { context, page, problems, events };
   }
 
-  // Resolves with the recorded newsletter_click parameters (and, for the
-  // stubbed loader, how many resource_clicks had been recorded at the
-  // same moment), or keeps waiting. The wait is started before goto (see
-  // newNewsletterPage) and the values come back with it, so nothing is
-  // read after the page has already left for the destination.
-  const nlClickParams = page => page.waitForFunction(() => {
-    const found = (window.__nlEvents || []).filter(entry => entry.name === 'newsletter_click').pop();
+  // Polls the events the runner received (see newNewsletterPage) until the
+  // check returns something. They live in the test runner, not on the page,
+  // because the redirect page leaves right after the click.
+  async function waitForEvents(events, read, timeout = 10000) {
+    const deadline = Date.now() + timeout;
+    for (;;) {
+      const value = read(events);
+      if (value) return value;
+      if (Date.now() > deadline) throw new Error('timed out waiting for newsletter events: ' + JSON.stringify(events));
+      await new Promise(resolve => setTimeout(resolve, 25));
+    }
+  }
+  // The recorded newsletter_click parameters, the item event's parameters,
+  // and where the pagehide flush fell in the order of events.
+  const nlClickParams = ({ events }) => waitForEvents(events, list => {
+    const found = list.filter(entry => entry.name === 'newsletter_click').pop();
     if (!found) return false;
-    const named = (window.__nlEvents || []).filter(entry => entry.name === found.params.item).pop();
+    const named = list.filter(entry => entry.name === found.params.item).pop();
+    if (!named) return false;
+    const names = list.map(entry => entry.name);
+    // The pagehide report can reach the runner a moment after the events.
+    if (names.indexOf('__pagehide') === -1) return false;
     return {
       params: found.params,
-      itemEvent: named ? named.params : null,
-      resourceClicks: (window.__nlEvents || []).filter(entry => entry.name === 'resource_click').length
+      itemEvent: named.params,
+      resourceClicks: list.filter(entry => entry.name === 'resource_click').length,
+      order: names
     };
-  }, null, { timeout: 10000 }).then(handle => handle.jsonValue());
-  const nlClickQueued = page => page.waitForFunction(() => {
-    const list = (window.dataLayer || []).map(entry => Array.from(entry))
-      .filter(entry => entry[0] === 'event' && entry[1] === 'newsletter_click')
-      .map(entry => entry[2]);
-    return list.length ? list[list.length - 1] : false;
-  }, null, { timeout: 10000 }).then(handle => handle.jsonValue());
+  });
+  const nlClickQueued = ({ events }) => waitForEvents(events, list => {
+    const found = list.filter(entry => entry.name === 'newsletter_click').pop();
+    return found ? found.params : false;
+  });
 
   // Hostile sheet: every field tries to run code or smuggle in a bad link.
   console.log('Browser checks: hostile sheet');
@@ -664,7 +705,7 @@ async function browserChecks() {
     // Happy path: the event fires with campaign, category, item and link,
     // and the visitor lands on the mapped destination.
     const happy = await newNewsletterPage('callback');
-    const happyClick = nlClickParams(happy.page);
+    const happyClick = nlClickParams(happy);
     await happy.page.goto(base + 'newsletter/' + goodQuery);
     const click = await happyClick;
     check('a newsletter click sends campaign, category, item and link_url',
@@ -676,6 +717,10 @@ async function browserChecks() {
       click.itemEvent.item === 'westside_food_bank' && click.itemEvent.link_url === 'https://www.wsfb.org' &&
       click.itemEvent.transport_type === 'beacon' && typeof click.itemEvent.event_callback === 'undefined',
       JSON.stringify(click && click.itemEvent));
+    check('a click flushes held analytics events with a pagehide after both events, before the redirect',
+      click && click.order.join(',') === 'newsletter_click,westside_food_bank,__pagehide', click ? click.order.join(',') : 'no event');
+    check('a newsletter click does not wait for event_callback',
+      click && click.params.event_callback === undefined && click.itemEvent.event_callback === undefined, JSON.stringify(click && click.params));
     check('a newsletter click is not also counted as a resource_click',
       click && click.resourceClicks === 0, click ? String(click.resourceClicks) : 'no event');
     await happy.page.waitForURL(/wsfb\.org/, { timeout: 5000 });
@@ -683,8 +728,8 @@ async function browserChecks() {
     check('no errors (newsletter happy path)', happy.problems.length === 0, happy.problems.join(' | '));
     await happy.context.close();
 
-    // Analytics blocked or slow: the event is still queued and the 500 ms
-    // timer still sends the visitor on.
+    // Analytics blocked or slow: the event is still queued and the visitor
+    // is still sent on straight away (nothing waits for analytics).
     // A staff test link (&test=1) redirects without recording anything.
     const staff = await newNewsletterPage('callback');
     // Answering 204 keeps the browser on the redirect page, so what it
@@ -704,15 +749,15 @@ async function browserChecks() {
     await staff.context.close();
 
     const blocked = await newNewsletterPage('empty');
-    const blockedClick = nlClickQueued(blocked.page);
+    const blockedClick = nlClickQueued(blocked);
     await blocked.page.goto(base + 'newsletter/' + goodQuery);
     const queued = await blockedClick;
     check('a click is queued even when the analytics loader never answers',
       queued && queued.campaign === '2026-12-14' && queued.item === 'westside_food_bank',
       JSON.stringify(queued));
     await blocked.page.waitForURL(/wsfb\.org/, { timeout: 5000 });
-    check('the redirect still happens on the timeout fallback', /wsfb\.org/.test(blocked.page.url()), blocked.page.url());
-    check('no errors (newsletter timeout fallback)', blocked.problems.length === 0, blocked.problems.join(' | '));
+    check('the redirect still happens when analytics never answers', /wsfb\.org/.test(blocked.page.url()), blocked.page.url());
+    check('no errors (analytics never answers)', blocked.problems.length === 0, blocked.problems.join(' | '));
     await blocked.context.close();
 
     // Unknown item, and a category that does not match the filed entry:
@@ -736,7 +781,7 @@ async function browserChecks() {
     // A destination smuggled into the address is ignored: the page only
     // ever redirects to the address in links.json.
     const injected = await newNewsletterPage('callback');
-    const injectedClick = nlClickParams(injected.page);
+    const injectedClick = nlClickParams(injected);
     await injected.page.goto(base + 'newsletter/' + goodQuery + '&url=https://evil.example/');
     const injectedParams = await injectedClick;
     check('a destination in the address is ignored', injectedParams && injectedParams.params.link_url === 'https://www.wsfb.org',
